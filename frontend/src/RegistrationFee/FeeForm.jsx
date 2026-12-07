@@ -631,9 +631,7 @@ const FeeForm = () => {
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
-        "1st International Conference on Applied Science, Engineering,
-        Education, Business, Management and Social Science & Humanities
-        (ICAEBMS-2027)"
+        "3<sup>rd</sup> World Conference on Multidisciplinary Research & Practices (WCMRP-2027)"
       </p>
       <section
         className="conference_registration_form"

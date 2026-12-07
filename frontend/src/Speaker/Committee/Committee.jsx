@@ -2,6 +2,8 @@ import "./Committee.css";
 import { Link } from "react-router-dom";
 import male from "../../assets/speakers/male.jpg";
 import female from "../../assets/speakers/female.jpg";
+import Shubham from "../../assets/speakers/Shubham.jpeg";
+import Zouihri from "../../assets/speakers/Zouihri.jpeg";
 
 export const Skeleton = () => {
   return (
@@ -99,6 +101,20 @@ const Committee = () => {
               <p>Lecturer,</p>
               <p>Computer and Information Sciences,</p>
               <p>Universiti Teknologi PETRONAS (UTP), Malaysia.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+              <img src={Shubham} alt="Mr. Shubham Sunil Patil" />
+              <h1>Mr. Shubham Sunil Patil</h1>
+              <p>Assistant professor,</p>
+              <p>Department of Electrical engineering,</p>
+              <p>Warana University, Maharashtra, India.</p>
+            </div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+              <img src={Zouihri} alt="Dr. Zouihri Hafid" />
+              <h1>Dr. Zouihri Hafid</h1>
+              <p>Professor,</p>
+              <p>Department of Chemistry,</p>
+              <p>Faculty of Sciences, Ibn Tofail University, Morocco.</p>
             </div>
             {/* <Skeleton /> */}
           </section>
