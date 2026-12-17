@@ -37,11 +37,37 @@ import Layout from "./Layout";
 
 function App() {
   useEffect(() => {
-    window.AOS.init({
-      duration: 600,
-      easing: "ease-in-out",
-      once: true,
-    });
+    const initializeAos = () => {
+      if (typeof window.AOS?.init !== "function") {
+        return false;
+      }
+
+      window.AOS.init({
+        duration: 600,
+        easing: "ease-in-out",
+        once: true,
+      });
+      document.documentElement.classList.add("aos-ready");
+      return true;
+    };
+
+    if (initializeAos()) {
+      return undefined;
+    }
+
+    const aosScript = document.querySelector('script[src*="/aos.js"]');
+    if (!aosScript) {
+      return undefined;
+    }
+
+    const handleAosLoad = () => {
+      initializeAos();
+    };
+    aosScript.addEventListener("load", handleAosLoad, { once: true });
+
+    return () => {
+      aosScript.removeEventListener("load", handleAosLoad);
+    };
   }, []);
   return (
     <AdminAuthProvider>

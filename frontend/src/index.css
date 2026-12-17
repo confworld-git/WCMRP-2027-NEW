@@ -11,6 +11,11 @@
   box-sizing: inherit;
 }
 
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
 body {
   font-family: "poppins", sans-serif;
   margin: 0;
