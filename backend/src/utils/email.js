@@ -230,6 +230,26 @@ export const sendBrochureAdminEmail = async (brochureRequest) => {
   ]);
 };
 
+export const sendRegistrationAdminEmail = async (registration) => {
+  const template = await readFile(
+    new URL("new-registration-email.html", templatesUrl),
+    "utf8",
+  );
+  const values = {
+    ...registration,
+    fullName: `${registration.title} ${registration.firstName} ${registration.lastName}`,
+  };
+
+  await sendNotifications([
+    {
+      to: process.env.ADMIN_MAIL,
+      replyTo: registration.email,
+      subject: "New conference registration",
+      html: renderTemplate(template, values),
+    },
+  ]);
+};
+
 export const sendPaperSubmissionEmails = async (submission) => {
   const [adminTemplate, senderTemplate] = await Promise.all([
     readFile(

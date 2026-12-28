@@ -141,14 +141,15 @@
 }
 
 .bot_nav > .navbar-logo img {
-  height: 50px;
+  height: 65px;
   cursor: pointer;
-  transition: 0.3s;
+  /* transition: 0.3s; */
+  object-fit: contain;
 }
 
-.bot_nav > .navbar-logo:hover img {
+/* .bot_nav > .navbar-logo:hover img {
   transform: scale(1.06);
-}
+} */
 
 .bot_nav > ul {
   list-style: none;

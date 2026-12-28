@@ -2,7 +2,7 @@ import { BsGlobe } from "react-icons/bs";
 import { IoMailOpenOutline } from "react-icons/io5";
 import { MdOutlineCall } from "react-icons/md";
 import { LiaHandshake } from "react-icons/lia";
-import WCMRP_Logo from "../../assets/Logo/WCMRPLogo.png";
+import WCMRP_Logo from "../../assets/Logo/wcmrp-logo.jpg";
 import { MdOutlinePerson } from "react-icons/md";
 import { LuUserRoundCheck } from "react-icons/lu";
 import { MdKeyboardArrowDown } from "react-icons/md";

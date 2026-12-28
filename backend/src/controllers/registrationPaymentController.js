@@ -7,6 +7,7 @@ import {
   verifyRazorpaySignature,
   verifyRazorpayWebhookSignature,
 } from "../utils/registrationPayment.js";
+import { sendRegistrationAdminEmail } from "../utils/email.js";
 
 const SUCCESS_STATUSES = ["success", "Paid"];
 const CHECKOUT_STATUSES = [
@@ -186,12 +187,21 @@ export const createRegistrationOrder = async (req, res) => {
       status: "created",
     });
 
+    let adminNotificationSent = true;
+    try {
+      await sendRegistrationAdminEmail(registration);
+    } catch (error) {
+      adminNotificationSent = false;
+      console.error("Registration admin email delivery failed:", error);
+    }
+
     return res.status(201).json({
       success: true,
       keyId,
       orderId: order.id,
       amount: pricing.amount,
       currency: pricing.currency,
+      adminNotificationSent,
     });
   } catch (error) {
     console.error("Registration payment order creation failed:", error);

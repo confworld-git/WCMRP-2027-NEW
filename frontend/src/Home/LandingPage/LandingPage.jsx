@@ -24,14 +24,14 @@ const LandingPage = () => {
       >
         <h1>
           <span>
-            3<sup>rd</sup>
+            3<sup>rd </sup>
           </span>
           World Conference on Multidisciplinary Research & Practices (WCMRP -
           2027)
         </h1>
         <h3>
-          Theme: "Integrating Knowledge Across Disciplines for Global Impact:
-          Innovations, Challenges and Sustainable Solutions"
+          Theme: "Beyond 2030: Connecting Global Research, Innovation &
+          Sustainable Development"
         </h3>
         <div className="Hybrid">Hybrid conference (In person + Virtual)</div>
         <p className="Hybrid">

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+    @media only screen and (max-width: 620px) {
+      .container { width: 100% !important; }
+      .px { padding-left: 20px !important; padding-right: 20px !important; }
+      .label-cell, .value-cell { display: block !important; width: 100% !important; }
+      .label-cell { padding-bottom: 2px !important; }
+      .value-cell { padding-top: 0 !important; }
+    }
+  </style>
+  <title>New conference registration from {{fullName}}</title>
+  <!--[if mso]>
+  <style>table, td { font-family: Arial, Helvetica, sans-serif !important; }</style>
+  <![endif]-->
+</head>
+<body style="margin:0; padding:0; background-color:#EEF1F5; -webkit-text-size-adjust:100%;">
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:#EEF1F5;">{{fullName}} submitted a conference registration form.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EEF1F5;">
+    <tr><td align="center" style="padding:32px 12px;">
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+        <tr>
+          <td class="px" style="background-color:#010ba8; padding:28px 36px; border-radius:10px 10px 0 0;">
+            <p style="margin:0 0 6px 0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:13px; color:#C7CBFF;">WCMRP</p>
+            <h1 style="margin:0; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:24px; line-height:32px; font-weight:600; color:#FFFFFF;">New conference registration</h1>
+          </td>
+        </tr>
+        <tr><td height="4" style="height:4px; line-height:4px; font-size:0; background-color:#fe9a00;">&nbsp;</td></tr>
+        <tr>
+          <td class="px" style="background-color:#FFFFFF; padding:32px 36px 12px 36px; font-family:'Poppins', Arial, Helvetica, sans-serif;">
+            <p style="margin:0 0 16px 0; font-size:15px; line-height:26px; color:#3B4558;"><strong style="color:#010ba8;">{{fullName}}</strong> submitted a registration form. Their details are below.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px; line-height:22px; font-family:'Poppins', Arial, Helvetica, sans-serif;">
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Title</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{title}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">First name</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{firstName}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Last name</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{lastName}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Certificate name</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{certificateName}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Date of birth</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{dateOfBirth}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Nationality</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{nationality}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Department</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{department}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Institution</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{institution}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Mobile</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;"><a href="tel:{{mobile}}" style="color:#010ba8; text-decoration:none;">{{mobile}}</a></td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Email</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;"><a href="mailto:{{email}}" style="color:#010ba8; text-decoration:none;">{{email}}</a></td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Participant category</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{participantCategory}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#6B7689;">Presentation category</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; color:#010ba8;">{{presentationCategory}}</td>
+              </tr>
+              <tr>
+                <td class="label-cell" width="170" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; border-bottom:1px solid #E3E7ED; color:#6B7689;">Presentation type</td>
+                <td class="value-cell" valign="top" style="padding:10px 0; border-top:1px solid #E3E7ED; border-bottom:1px solid #E3E7ED; color:#010ba8;">{{presentationType}}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="background-color:#F5F7FA; padding:18px 36px; border-radius:0 0 10px 10px; border-top:1px solid #E3E7ED; font-family:'Poppins', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#8791A3;">Automated notification from the WCMRP website.</td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

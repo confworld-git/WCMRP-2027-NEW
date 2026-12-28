@@ -73,7 +73,7 @@ sup {
   color: var(--lp-primary);
 }
 
-.left_content > h1 > span {
+/* .left_content > h1 > span {
   display: inline-block;
   margin-right: 4px;
   padding: 0 12px;
@@ -81,7 +81,7 @@ sup {
   background-color: var(--lp-secondary);
   color: var(--lp-primary);
   box-decoration-break: clone;
-}
+} */
 
 /* theme: quote-style block instead of a solid bar */
 .left_content > h3 {
