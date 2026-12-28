@@ -20,7 +20,7 @@ const Homepage = () => {
         description="Join WCMRP 2027 on 24–25 May in Kuala Lumpur, Malaysia. Present your research, explore multidisciplinary innovations, connect with global scholars and discover publication opportunities."
         keywords="WCMRP 2027, World Conference on Multidisciplinary Research, international research conference 2027, multidisciplinary conference Malaysia, academic conference Kuala Lumpur, research paper submission, Scopus publication opportunities, global academic conference, call for papers 2027"
         path="/"
-        image="/wcmrp_logo.jpeg"
+        image="/wcmrp_logo.jpg"
       />
       <LandingPage />
       <SDG />
