@@ -13,6 +13,7 @@ import Proceeding from "./Proceeding/Proceeding";
 import SEO from "../SEO.jsx";
 import Testimonial from "./Testimonial/Testimonial.jsx";
 import Essential from "../Essential/Essential.jsx";
+import Glimps from "./Glimps/Glimps.jsx";
 
 const Homepage = () => {
   return (
@@ -35,6 +36,7 @@ const Homepage = () => {
       <Guidelines />
       <Essential />
       <Testimonial />
+      <Glimps />
       {/* <RegistrationSteps /> */}
       <Why />
       <Proceeding />

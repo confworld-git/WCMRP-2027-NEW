@@ -135,7 +135,7 @@
 .cfp__card-num {
   font-size: 14px;
   font-weight: 700;
-  color: #B600A2;
+  color: #b600a2;
 }
 .cfp__card-name {
   font-size: 18px;
@@ -255,4 +255,16 @@
   .cfp__track-img {
     height: auto;
   }
+}
+
+.note {
+  color: red;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  width: 80%;
+  margin: 30px auto;
+  background-color: rgb(255, 241, 241);
+  border-left: 3px solid red;
 }

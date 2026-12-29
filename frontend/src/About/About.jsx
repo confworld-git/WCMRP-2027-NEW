@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "../SEO.jsx";
+import purpose from "../assets/Images/purpose.jpg";
 
 const About = () => {
   return (
@@ -315,6 +316,7 @@ const About = () => {
             data-aos="fade-up"
             data-aos-anchor-placement="top-bottom"
           >
+            <img src={purpose} alt="" />
             <h1 className="main_head">PURPOSE OF THE CONFERENCE</h1>
             <p>
               ResNova 2027 (WCMRP-2027) is envisioned as an international forum

@@ -406,3 +406,16 @@
     box-sizing: border-box;
   }
 }
+
+.purpose > p {
+  font-size: 14px;
+  text-align: justify;
+}
+
+.purpose > img {
+  border-radius: 30px;
+}
+
+.purpose{
+  margin: 30px 0px 0px;
+}

@@ -510,6 +510,11 @@ export default function CallForPapers({ accent = "#0B6E6E" }) {
           </section>
         ))}
       </div>
+      <p className="note">
+        Note: ResNova-2027 Proceedings will be submitted to the Web of science
+        Book citation index (BkCI) and Scopus for evaluation and indexing
+        purposes (T&C)* apply.
+      </p>
       <Deadline />
     </>
   );

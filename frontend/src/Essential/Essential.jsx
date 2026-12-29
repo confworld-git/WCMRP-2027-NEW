@@ -8,14 +8,6 @@ import fullPaperTemplate from "../assets/Downloads/full_paper.doc?url";
 import presentationTemplate from "../assets/Downloads/PPT Model.ppt?url";
 import registrationForm from "../assets/Downloads/Registration form.pdf";
 import conferenceBrochure from "../assets/Downloads/wcmrp_Brochure.pdf";
-import {
-  FileImage,
-  SquareBookmark,
-  SquareDashedKanban,
-  NotepadTextDashed,
-  Presentation,
-  Shredder,
-} from "lucide-react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
@@ -109,72 +101,88 @@ const Essential = () => {
           <div>
             <img src={ConferencePoster} alt="" />
           </div>
-          <h1>Conference Poster</h1>
-          <button
-            type="button"
-            onClick={() =>
-              downloadFile(conferencePoster, "conference_poster.jpg")
-            }
-          >
-            Download Poster
-          </button>
+          <section>
+            <h1>Conference Poster</h1>
+            <button
+              type="button"
+              onClick={() =>
+                downloadFile(conferencePoster, "conference_poster.jpg")
+              }
+            >
+              Download Poster
+            </button>
+          </section>
         </div>
         <div>
           <div>
             <img src={ConferenceBrochure} alt="" />
           </div>
-          <h1>Conference Brochure</h1>
-          <button onClick={() => setShowPopup(true)}>Download Brochure</button>
+          <section>
+            <h1>Conference Brochure</h1>
+            <button onClick={() => setShowPopup(true)}>
+              Download Brochure
+            </button>
+          </section>
         </div>
         <div>
           <div>
             <img src={AbstractTemplate} alt="" />
           </div>
-          <h1>Abstract Template</h1>
-          <button
-            type="button"
-            onClick={() => downloadFile(abstractTemplate, "abstract.docx")}
-          >
-            Download Abstract
-          </button>
+          <section>
+            <h1>Abstract Template</h1>
+            <button
+              type="button"
+              onClick={() => downloadFile(abstractTemplate, "abstract.docx")}
+            >
+              Download Abstract
+            </button>
+          </section>
         </div>
         <div>
           <div>
             <img src={FullPaperTemplate} alt="" />
           </div>
-          <h1>Full Paper Template</h1>
-          <button
-            type="button"
-            onClick={() => downloadFile(fullPaperTemplate, "full_paper.doc")}
-          >
-            Download Full Paper
-          </button>
+          <section>
+            <h1>Full Paper Template</h1>
+            <button
+              type="button"
+              onClick={() => downloadFile(fullPaperTemplate, "full_paper.doc")}
+            >
+              Download Full Paper
+            </button>
+          </section>
         </div>
         <div>
           <div>
             <img src={PresentationTemplate} alt="" />
           </div>
-          <h1>Presentation Template</h1>
-          <button
-            type="button"
-            onClick={() => downloadFile(presentationTemplate, "PPT Model.ppt")}
-          >
-            Download Presentation
-          </button>
+          <section>
+            <h1>Presentation Template</h1>
+            <button
+              type="button"
+              onClick={() =>
+                downloadFile(presentationTemplate, "PPT Model.ppt")
+              }
+            >
+              Download Presentation
+            </button>
+          </section>
         </div>
         <div>
           <div>
             <img src={RegistrationForm} alt="" />
           </div>
-          <h1>Registration Form</h1>
-          <button
-            type="button"
-            onClick={() =>
-              downloadFile(registrationForm, "Registration form.pdf")
-            }
-          >
-            Download Registration
-          </button>
+          <section>
+            <h1>Registration Form</h1>
+            <button
+              type="button"
+              onClick={() =>
+                downloadFile(registrationForm, "Registration form.pdf")
+              }
+            >
+              Download Registration
+            </button>
+          </section>
         </div>
       </section>
       {showPopup && (
