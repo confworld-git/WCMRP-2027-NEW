@@ -296,7 +296,7 @@ const Navbar = () => {
           </li>
 
           <li className="nav-item">
-            <Link to="/venue" className="nav-link">
+            <Link to="/History" className="nav-link">
               History
             </Link>
           </li>

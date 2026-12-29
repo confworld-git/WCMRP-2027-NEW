@@ -32,6 +32,7 @@ import RegistrationFee from "./RegistrationFee/RegistrationFee";
 import Partnership from "./Partnership/Partnership";
 import ScrollToTop from "./ScrollToTop";
 import PaymentSuccess from "./PaymentSuccess/PaymentSuccess.jsx";
+import History from "./History/History.jsx";
 
 import Layout from "./Layout";
 
@@ -123,6 +124,7 @@ function App() {
           <Route path="/Speakers" element={<Speaker />} />
           <Route path="/Registration-Fee" element={<RegistrationFee />} />
           <Route path="/Academic-Partnership" element={<Partnership />} />
+          <Route path="/History" element={<History />} />
           <Route
             path="/abstract-full-paper-submission"
             element={<PaperSubmit />}

@@ -240,4 +240,8 @@
     min-height: unset;
     min-width: 0;
   }
+  .faq_img{
+    background-position: center;
+    background-size: cover;
+  }
 }
