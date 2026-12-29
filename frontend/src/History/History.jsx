@@ -13,8 +13,10 @@ const EDITIONS = [
     dates: "19th & 20th May, 2025",
     venue: "Kuala Lumpur, Malaysia",
     poster: wcmrp25,
-    proceedings: "#",
-    report: "#",
+    proceedings:
+      "https://drive.google.com/file/d/1pmPitjs-K3k2Lw3832K0jzjde-G7Ksj1/view?usp=sharing",
+    report:
+      "https://drive.google.com/file/d/18HmVB3H0No-GtMHWHdkPbUn0E1QfIk3v/view?usp=sharing",
   },
   {
     year: 2026,
@@ -22,8 +24,10 @@ const EDITIONS = [
     dates: "29th & 30th May, 2026",
     venue: "Kuala Lumpur, Malaysia",
     poster: wcmrp26,
-    proceedings: "#",
-    report: "#",
+    proceedings:
+      "https://drive.google.com/file/d/1Pm3cijiSPxiQo0JP96OXaTyPKt2c1m5l/view?usp=sharing",
+    report:
+      "https://drive.google.com/file/d/1pghLlh43zXm0rIvH4ihnMHoExpWVV9SZ/view?usp=sharing",
   },
 ];
 
@@ -142,7 +146,7 @@ function EditionCard({ data }) {
 
         <nav className="ch-links" aria-label="Edition resources">
           {RESOURCES.map(({ key, name, image }) => (
-            <a key={key} className="ch-link" href={data[key]}>
+            <a key={key} className="ch-link" href={data[key]} target="_blank">
               <img src={image} alt={`${name} cover, ${year}`} />
               <div>
                 <span>{name}</span>
