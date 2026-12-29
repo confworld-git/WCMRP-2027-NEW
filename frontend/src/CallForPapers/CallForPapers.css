@@ -61,7 +61,7 @@
   position: relative;
 }
 .cfp__left {
-  flex: 1 1 280px;
+  flex: 1 1 340px;
 }
 .cfp__right {
   flex: 2 1 460px;
@@ -111,7 +111,7 @@
   gap: 16px;
 }
 .cfp__card {
-  flex: 1 1 210px;
+  flex: 1 1 300px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -135,10 +135,10 @@
 .cfp__card-num {
   font-size: 14px;
   font-weight: 700;
-  color: var(--cfp-secondary);
+  color: #B600A2;
 }
 .cfp__card-name {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--cfp-primary);
 }
@@ -147,6 +147,22 @@
   color: var(--cfp-muted);
   margin-top: auto;
 }
+.cfp__card-sdg-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cfp-muted);
+}
+.cfp__card-sdgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cfp__card-sdgs img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 5px;
+}
 
 /* Track sections */
 .cfp__track {
@@ -154,7 +170,7 @@
   background: rgba(255, 255, 255, 0.72);
   border-top: 1px solid var(--cfp-line);
   scroll-behavior: smooth;
-  scroll-margin-top: 140px;
+  scroll-margin-top: 160px;
 }
 .cfp__track--alt {
   background: linear-gradient(
@@ -192,11 +208,15 @@
 }
 
 .cfp__track-img {
-  height: 250px;
+  /* height: 20px; */
+  width: 100%;
   border-radius: 20px;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
+}
+
+.float_cnt {
   position: sticky;
-  top: 150px;
+  top: 170px;
 }
 
 .cfp__chips {

@@ -19,6 +19,13 @@ import {
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 
+import AbstractTemplate from "../assets/file-svg/abstract-template.svg";
+import ConferenceBrochure from "../assets/file-svg/conference-brochure.svg";
+import ConferencePoster from "../assets/file-svg/conference-poster.svg";
+import FullPaperTemplate from "../assets/file-svg/full-paper-template.svg";
+import PresentationTemplate from "../assets/file-svg/presentation-template.svg";
+import RegistrationForm from "../assets/file-svg/registration-form.svg";
+
 const Essential = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [phone, setPhone] = useState();
@@ -83,8 +90,11 @@ const Essential = () => {
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
-        <span className="Hybrid">Resource Center</span>
-        <h1 className="main_head">Conference Documents & Templates</h1>
+        <span className="Hybrid">Quick Downloads</span>
+        {/* <h1 className="main_head">Conference Documents & Templates</h1> */}
+        <h1 className="main_head">
+          All Conference Resources at Your Fingertips
+        </h1>
         <p className="bottom_bar">
           Access abstract guidelines, paper templates, slide presentation
           models, and official event brochures.
@@ -95,9 +105,9 @@ const Essential = () => {
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
-        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div>
           <div>
-            <FileImage />
+            <img src={ConferencePoster} alt="" />
           </div>
           <h1>Conference Poster</h1>
           <button
@@ -109,16 +119,16 @@ const Essential = () => {
             Download Poster
           </button>
         </div>
-        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div>
           <div>
-            <SquareBookmark />
+            <img src={ConferenceBrochure} alt="" />
           </div>
           <h1>Conference Brochure</h1>
           <button onClick={() => setShowPopup(true)}>Download Brochure</button>
         </div>
         <div>
           <div>
-            <SquareDashedKanban />
+            <img src={AbstractTemplate} alt="" />
           </div>
           <h1>Abstract Template</h1>
           <button
@@ -128,9 +138,9 @@ const Essential = () => {
             Download Abstract
           </button>
         </div>
-        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div>
           <div>
-            <NotepadTextDashed />
+            <img src={FullPaperTemplate} alt="" />
           </div>
           <h1>Full Paper Template</h1>
           <button
@@ -140,9 +150,9 @@ const Essential = () => {
             Download Full Paper
           </button>
         </div>
-        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div>
           <div>
-            <Presentation />
+            <img src={PresentationTemplate} alt="" />
           </div>
           <h1>Presentation Template</h1>
           <button
@@ -152,9 +162,9 @@ const Essential = () => {
             Download Presentation
           </button>
         </div>
-        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div>
           <div>
-            <Shredder />
+            <img src={RegistrationForm} alt="" />
           </div>
           <h1>Registration Form</h1>
           <button

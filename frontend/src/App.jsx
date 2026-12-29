@@ -104,7 +104,7 @@ function App() {
           <Route path="/Publication" element={<Publication />} />
           <Route path="/Committee-Members" element={<Committee />} />
           <Route
-            path="/Session-Tracks-&-Call-For-Papers"
+            path="/Call-For-Papers"
             element={<CallForPapers />}
           />
           <Route path="/About-WCMRP" element={<About />} />

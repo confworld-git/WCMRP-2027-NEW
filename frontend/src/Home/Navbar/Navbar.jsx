@@ -211,26 +211,29 @@ const Navbar = () => {
           </li>
 
           <li className="nav-item dropdown">
-            <Link
-              to="/Session-Tracks-&-Call-For-Papers"
-              className="nav-link dropdown-toggle"
-            >
-              Session Tracks
+            <Link to="/Call-For-Papers" className="nav-link dropdown-toggle">
+              Submission
               <MdKeyboardArrowDown />
             </Link>
             <ul className="dropdown-menu">
               <li>
-                <Link to="/Session-Tracks-&-Call-For-Papers">
-                  Session Tracks/Call For Papers
-                </Link>
+                <Link to="/Call-For-Papers">Call For Papers</Link>
               </li>
               <li>
                 <Link to="/Essential-Downloads">Essential Download</Link>
               </li>
+              <li>
+                <Link to="/abstract-full-paper-submission">
+                  Abstract/Full Paper Submission
+                </Link>
+              </li>
+              <li>
+                <Link to="/Submission-Guidelines">Submission Guidelines</Link>
+              </li>
             </ul>
           </li>
 
-          <li className="nav-item dropdown">
+          {/* <li className="nav-item dropdown">
             <Link
               to="/abstract-full-paper-submission"
               className="nav-link dropdown-toggle"
@@ -248,7 +251,7 @@ const Navbar = () => {
                 <Link to="/Submission-Guidelines">Submission Guidelines</Link>
               </li>
             </ul>
-          </li>
+          </li> */}
 
           <li className="nav-item">
             <Link to="/Publication" className="nav-link">
@@ -278,12 +281,23 @@ const Navbar = () => {
               <li>
                 <Link to="/Terms-and-Conditions">Terms and Conditions</Link>
               </li>
+              <li className="nav-item">
+                <Link to="/frequently-asked-questions" className="nav-link">
+                  FAQ
+                </Link>
+              </li>
             </ul>
           </li>
 
           <li className="nav-item">
-            <Link to="/frequently-asked-questions" className="nav-link">
-              FAQ
+            <Link to="/venue" className="nav-link">
+              Webinar
+            </Link>
+          </li>
+
+          <li className="nav-item">
+            <Link to="/venue" className="nav-link">
+              History
             </Link>
           </li>
 

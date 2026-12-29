@@ -8,6 +8,7 @@
 .public-site video,
 .public-site iframe {
   max-width: 100%;
+  /* height: 100%; */
 }
 
 .public-site input,

@@ -7,10 +7,12 @@ import Highlights from "./Highlights/Highlights";
 import Session from "./Session/Session";
 import Deadline from "./Deadline/Deadline";
 import Guidelines from "./Guidelines/Guidelines";
-import RegistrationSteps from "./RegistrationSteps/RegistrationSteps";
+// import RegistrationSteps from "./RegistrationSteps/RegistrationSteps";
 import Why from "./Why/Why";
 import Proceeding from "./Proceeding/Proceeding";
 import SEO from "../SEO.jsx";
+import Testimonial from "./Testimonial/Testimonial.jsx";
+import Essential from "../Essential/Essential.jsx";
 
 const Homepage = () => {
   return (
@@ -31,7 +33,9 @@ const Homepage = () => {
       <Session />
       <Deadline />
       <Guidelines />
-      <RegistrationSteps />
+      <Essential />
+      <Testimonial />
+      {/* <RegistrationSteps /> */}
       <Why />
       <Proceeding />
     </div>
