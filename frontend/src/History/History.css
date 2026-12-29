@@ -81,11 +81,11 @@
 }
 
 .ch-poster {
-  flex: 1 1 320px;
+  flex: 1 1 340px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: 42px;
   background: var(--peach);
 }
 .ch-poster img,
@@ -96,6 +96,8 @@
 }
 .ch-poster img {
   box-shadow: 0 16px 32px rgba(120, 50, 10, 0.25);
+  transition: transform 0.2s ease;
+  transform-origin: center;
 }
 .ch-poster-empty {
   aspect-ratio: 3 / 4;
@@ -104,6 +106,10 @@
   justify-content: center;
   border: 2px dashed var(--orange);
   color: var(--orange);
+}
+
+.ch-poster img:hover {
+  transform: translateY(-4px);
 }
 
 .ch-body {

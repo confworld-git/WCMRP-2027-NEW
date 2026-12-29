@@ -87,7 +87,7 @@ function EditionCard({ data }) {
           </p>
           <h2 className="ch-title">
             {withSup(edition)} World Conference on Multidisciplinary Research
-            and Practices (WCMRP-2026)
+            and Practices (WCMRP-{year})
           </h2>
         </div>
 
