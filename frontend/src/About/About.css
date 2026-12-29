@@ -31,7 +31,8 @@
   box-sizing: border-box;
   color: white;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  /* justify-content: space-between; */
   align-items: center;
   gap: 50px;
   flex: 2;
@@ -54,9 +55,10 @@
 }
 
 .about_section_left > h3 {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #f5f5f5;
+  text-align: justify;
 }
 
 .about_section_left > h3 > span {
@@ -64,8 +66,14 @@
 }
 
 .about_section_left > p {
-  font-size: 13px;
-  color: #f5f5f5;
+  font-size: 14px;
+  text-align: justify;
+  color: #dfdfdf;
+}
+
+.about_section_left > p::selection {
+  background-color: white;
+  color: var(--primary);
 }
 
 .about_section_left > div {
@@ -73,11 +81,18 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 30px;
+  gap: 20px;
 }
 
 .about_section_left > div > div {
   border-left: 2px solid var(--secondary);
-  padding-left: 10px;
+  padding: 10px;
+  background-color: #ffffff1a;
+  border-top: 1px solid #ffffff2d;
+  border-bottom: 1px solid #ffffff2d;
+  border-right: 1px solid #ffffff2d;
+  flex: 1;
+  border-radius: 0px 10px 10px 0px;
 }
 
 .about_section_left > div > div > h1 {
@@ -96,24 +111,28 @@
 }
 
 .about_section_right {
-  background-color: #ffffff1a;
+  background-color: #ffffff;
   border: 1px solid #ffffff2d;
   backdrop-filter: blur(10px);
   padding: 20px;
   box-sizing: border-box;
   border-radius: 20px;
+  color: var(--primary);
 }
 
 .about_section_right > h1 {
   font-size: 18px;
   margin: 0;
   padding: 10px 0px;
+  font-style: italic;
 }
 
 .about_section_right > p {
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 14px;
+  text-align: justify;
+  color: black;
 }
 
 .key_focus > div {
@@ -132,8 +151,9 @@
 
 .key_focus > div > div > div > svg {
   display: inline-block;
-  height: 50px;
-  width: 50px;
+  height: 45px;
+  width: 45px;
+  flex-shrink: 0;
   padding: 10px;
   box-sizing: border-box;
   border-radius: 50%;
