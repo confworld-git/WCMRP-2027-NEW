@@ -2,13 +2,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   margin: 18px 0;
   padding: 11px 18px;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--secondary);
   border-radius: 999px;
-  background: var(--primary);
-  color: #fff;
+  background: var(--secondary);
+  color: #000000;
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -22,8 +22,8 @@
 
 .ps-open-btn:hover {
   transform: translateY(-2px);
-  background: #000887;
-  box-shadow: 0 12px 24px rgba(1, 11, 168, 0.22);
+  /* background: #000887; */
+  /* box-shadow: 0 12px 24px rgba(1, 11, 168, 0.22); */
 }
 
 .ps-open-btn:focus-visible {
@@ -39,12 +39,12 @@
 .ps-overlay {
   position: fixed;
   inset: 0;
-  z-index: 99999;
+  z-index: 1000000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.712);
+  background: rgba(0, 0, 0, 0.795);
   backdrop-filter: blur(2px);
 }
 
@@ -121,6 +121,12 @@
   display: flex;
   gap: 18px;
   padding-bottom: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #ebebeb;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 }
 .ps-icon {
   flex-shrink: 0;
@@ -135,13 +141,13 @@
 }
 .ps-item-title {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: #111827;
 }
 .ps-item-desc {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   color: #6b7280;
 }

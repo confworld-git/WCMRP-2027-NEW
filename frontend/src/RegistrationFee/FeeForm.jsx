@@ -765,7 +765,7 @@ const scrollFormToTop = () => {
               Increase the impact of your research with structured support for
               publication in Q1, Q2, Q3, Q4 Scopus indexed journals.
             </p>
-            <View />
+            
             <section className="offer-grid">
               {publicationSupport.map((offer) => {
                 const isSelected = selectedJournalId === offer.id;
@@ -811,6 +811,7 @@ const scrollFormToTop = () => {
                 );
               })}
             </section>
+            <View />
             <h3 className="registration-step-panel__subtitle">
               Additional services
             </h3>

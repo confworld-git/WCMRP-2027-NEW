@@ -780,7 +780,7 @@
 .registration-step-panel__subtitle {
   margin: 24px 0 8px;
   color: var(--primary);
-  font-size: 1rem;
+  font-size: 16px;
 }
 
 .registration-step-panel__hint {
@@ -1654,7 +1654,7 @@
 .registration-step-panel .fee_ptag {
   margin: -8px 0 18px;
   color: #69758c;
-  font-size: 0.86rem;
+  font-size: 0.80rem;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -1683,7 +1683,7 @@
 .registration-step-panel__subtitle {
   margin: 26px 0 8px;
   color: var(--primary);
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 750;
 }
 

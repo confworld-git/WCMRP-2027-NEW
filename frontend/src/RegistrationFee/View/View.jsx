@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   BookCopy,
@@ -63,8 +64,13 @@ const View = () => {
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
@@ -76,20 +82,19 @@ const View = () => {
         aria-expanded={open}
         aria-controls="package-inclusions-dialog"
         onClick={() => setOpen(true)}
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
       >
         <Eye size={18} /> View Package Inclusions
       </button>
 
-      {open && (
+      {open &&
+        createPortal(
         <div className="ps-overlay" onClick={() => setOpen(false)}>
           <div
             className="ps-modal"
             id="package-inclusions-dialog"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="ps-titles"
+            aria-labelledby="ps-title"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="ps-header">
@@ -134,7 +139,8 @@ const View = () => {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
