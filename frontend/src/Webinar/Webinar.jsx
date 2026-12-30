@@ -28,7 +28,7 @@ const Webinar = () => {
 
   const handleReservationSubmit = async (event) => {
     event.preventDefault();
-     const form = event.currentTarget;
+    const form = event.currentTarget;
     const phoneInput = event.currentTarget.querySelector("#webinar-phone");
     if (!phone || !isValidPhoneNumber(phone)) {
       phoneInput?.setCustomValidity(
@@ -76,8 +76,8 @@ const Webinar = () => {
         <div className="right_web">
           <span>Free Pre-Conference Webinar | ResNova 2027</span>
           <h1>
-            Research Without Boundaries: Turning Multidisciplinary Ideas into
-            Global Impact
+            From Research to Real-World Impact: Interdisciplinary Innovation for
+            a Sustainable Future
           </h1>
           <div className="benifits_web">
             <div>
@@ -98,25 +98,27 @@ const Webinar = () => {
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <path d="M3 9h18" />
               </svg>
-              24-25 May, 2027
+              <span>
+                10<sup>th</sup> February, 2027
+              </span>
             </div>
             <div>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-map-pin preview-icon"
+                class="lucide lucide-clock-8 preview-icon"
               >
-                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                <circle cx="12" cy="10" r="3" />
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l-4 2" />
               </svg>
-              Kuala Lumpur, Malaysia
+              6:00 PM to 7:00 PM (Malaysia Time Zone)
             </div>
             <div>
               <svg
@@ -157,14 +159,64 @@ const Webinar = () => {
             </div>
           </div>
           <div className="apply_web">
-            <button>Apply now</button>
+            <a href="#webinar-reserve">Register now</a>
             <p>🖐🏼</p>
           </div>
         </div>
         <div className="left_web">
           <img src={male} alt="" />
           <div>
-            <p>To be announced soon</p>
+            <p>Distinguished Speaker will be announced soon</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="float_web">
+        <div>
+          <h2>Online Webinar · 100% Free</h2>
+          <div>
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-calendar preview-icon"
+              >
+                <path d="M8 2v3" />
+                <path d="M16 2v3" />
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18" />
+              </svg>
+            </span>
+            <p>
+              10<sup>th</sup> February, 2027
+            </p>
+          </div>
+          <div>
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-clock-8 preview-icon"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l-4 2" />
+              </svg>
+            </span>
+            <p>6:00 PM to 7:00 PM (Malaysia Time Zone)</p>
           </div>
         </div>
       </section>
@@ -180,12 +232,14 @@ const Webinar = () => {
             </div>
           </div>
           <p>
-            Today's challenges, from climate change to digital transformation
-            and public health, rarely fit within a single discipline. This free
-            webinar explores how researchers from different fields can work
-            together to create practical and sustainable solutions.
-            <br /> It is also a chance to learn about WCMRP 2027, taking place
-            on 24–25 May 2027 in Kuala Lumpur, Malaysia, and online.
+            Good research does not have to end on a journal page. It can improve
+            how people learn, work, stay healthy and care for the planet.
+            Getting there usually takes more than one discipline, because real
+            problems do not arrive neatly sorted by subject.
+            <br /> This free online webinar looks at how to move from a research
+            question to a practical outcome: forming teams across fields,
+            designing studies around real needs and sharing results with the
+            people who can use them.
           </p>
           <div className="about_web__takeaway">
             <Lightbulb size={19} aria-hidden="true" />
@@ -207,32 +261,66 @@ const Webinar = () => {
             <li>
               <Globe2 size={19} aria-hidden="true" />
               <span>
-                Why multidisciplinary research matters for sustainable
-                development
+                <strong>Start with a real problem:</strong> Frame a research
+                question around the needs of communities, industry or policy.
               </span>
             </li>
             <li>
               <UsersRound size={19} aria-hidden="true" />
-              <span>How to find collaborators outside your own field</span>
+              <span>
+                <strong>Build interdisciplinary teams:</strong> Find
+                collaborators, agree on roles and bridge different methods and
+                vocabularies.
+              </span>
             </li>
             <li>
               <FileText size={19} aria-hidden="true" />
               <span>
-                Turning a research idea into a clear abstract and paper
+                <strong>Design for sustainability:</strong> Connect your work to
+                the UN Sustainable Development Goals in a specific, measurable
+                way.
               </span>
             </li>
             <li>
               <BookCheck size={19} aria-hidden="true" />
               <span>
-                Choosing suitable journals and avoiding common reasons for
-                rejection
+                <strong>Turn findings into impact:</strong> Communicate results
+                to practitioners, policymakers and the public.
               </span>
             </li>
             <li>
               <ShieldCheck size={19} aria-hidden="true" />
-              <span>Using digital and AI tools responsibly in research</span>
+              <span>
+                <strong>Publish responsibly:</strong> Prepare a clear abstract
+                and paper, choose suitable journals and use AI tools ethically.
+              </span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <section className="web_speaker_sec">
+        <div className="sp_pro">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-user preview-icon"
+          >
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <div className="sp_info">
+          <span>Distinguished Speaker</span>
+          <h2>will be announced soon</h2>
+          <p>The speaker's biography will be published shortly.</p>
         </div>
       </section>
 
@@ -253,10 +341,12 @@ const Webinar = () => {
               </span>
               <span className="webinar_details__tag">Free online webinar</span>
             </div>
-            <h3>Research Without Boundaries</h3>
+            <h2>
+              From Research to{" "}
+              <span style={{ textWrap: "nowrap" }}>Real-World</span> Impact
+            </h2>
             <p className="webinar_details__intro">
-              Discover practical ways to connect disciplines, grow your research
-              impact and collaborate globally.
+              Interdisciplinary Innovation for a Sustainable Future
             </p>
 
             <ul className="webinar_details__list">
@@ -264,14 +354,16 @@ const Webinar = () => {
                 <CalendarDays size={19} aria-hidden="true" />
                 <span>
                   <strong>Date</strong>
-                  24-25 May, 2027
+                  <span>
+                    10<sup>th</sup> Feb, 2027
+                  </span>
                 </span>
               </li>
               <li>
                 <Clock3 size={19} aria-hidden="true" />
                 <span>
                   <strong>Time</strong>
-                  To be announced
+                  6:00 PM to 7:00 PM (Malaysia Time Zone)
                 </span>
               </li>
               <li>
@@ -292,8 +384,10 @@ const Webinar = () => {
                 <MapPin size={19} aria-hidden="true" />
                 <span>
                   <strong>Conference</strong>
-                  ResNova 2027 - 3rd World Conference on Multidisciplinary
-                  Research & Practices (WCMRP - 2027)
+                  <span>
+                    ResNova 2027 - 3<sup>rd</sup> World Conference on
+                    Multidisciplinary Research & Practices (WCMRP - 2027)
+                  </span>
                 </span>
               </li>
             </ul>
@@ -351,7 +445,7 @@ const Webinar = () => {
                 </div>
                 <div className="webinar-registration-form__field">
                   <label htmlFor="webinar-phone">
-                    Phone number with country code <span>*</span>
+                    Whatsapp number with country code <span>*</span>
                   </label>
                   <PhoneInput
                     id="webinar-phone"
@@ -409,7 +503,7 @@ const Webinar = () => {
                 type="submit"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Submitting..." : "Register for the webinar"}{" "}
+                {isSubmitting ? "Submitting..." : "Register for FREE Webinar"}{" "}
                 {!isSubmitting && <ArrowRight size={18} aria-hidden="true" />}
               </button>
               <p
@@ -434,27 +528,28 @@ const Webinar = () => {
             <span className="worth__icon" aria-hidden="true">
               <Lightbulb size={22} />
             </span>
-            <p>Learn from an experienced researcher</p>
+            <p>Learn practical steps you can apply to your current research.</p>
           </article>
           <article className="worth__card">
             <span className="worth__icon" aria-hidden="true">
               <MessagesSquare size={22} />
             </span>
-            <p>Ask your research and publication questions live</p>
+            <p>Ask your research and publication questions live.</p>
           </article>
           <article className="worth__card">
             <span className="worth__icon" aria-hidden="true">
               <Globe2 size={22} />
             </span>
             <p>
-              Connect with participants from different countries and disciplines
+              Connect with participants from different countries and
+              disciplines.
             </p>
           </article>
           <article className="worth__card">
             <span className="worth__icon" aria-hidden="true">
               <Award size={22} />
             </span>
-            <p>Receive an e-certificate of participation</p>
+            <p>Turn your research idea into a WCMRP 2027 conference paper.</p>
           </article>
         </div>
       </section>
