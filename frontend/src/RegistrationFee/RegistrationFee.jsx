@@ -127,7 +127,7 @@ const RegistrationFee = () => {
           </div>
         </div>
       </section>
-      <RegistrationSteps />
+      {/* <RegistrationSteps /> */}
       <FeeForm />
     </div>
   );

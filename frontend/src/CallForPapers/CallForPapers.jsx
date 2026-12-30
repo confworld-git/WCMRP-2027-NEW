@@ -148,7 +148,7 @@ const TRACKS = [
   {
     id: "t5",
     name: "Emerging Technologies, Digital Transformation and Innovation",
-    sdg: "9, 11",
+    sdg: "8, 9, 11",
     img: sessoion5,
     topics: [
       "Artificial Intelligence",
@@ -260,7 +260,7 @@ const TRACKS = [
   {
     id: "t9",
     name: "Social Sciences, Humanities, Governance and Policy Innovation",
-    sdg: "16, 5",
+    sdg: "5, 10, 16",
     img: sessoion9,
     topics: [
       "Social Transformation",
@@ -286,7 +286,7 @@ const TRACKS = [
   {
     id: "t10",
     name: "Women Empowerment, Gender Equality and Inclusive Leadership",
-    sdg: "5, 10",
+    sdg: "5,8, 10",
     img: sessoion10,
     topics: [
       "Women Empowerment: Opportunities",
@@ -318,7 +318,7 @@ const TRACKS = [
   {
     id: "t11",
     name: "Global Research Collaboration and Academic Partnerships",
-    sdg: "17, 8",
+    sdg: "4, 8, 9, 17",
     img: sessoion11,
     topics: [
       "International Research Collaboration and Global Knowledge Exchange",
@@ -342,7 +342,7 @@ const TRACKS = [
   {
     id: "t12",
     name: "Global Business, Management, Innovation and Strategic Partnerships",
-    sdg: "17, 8",
+    sdg: "8, 9, 12, 17",
     img: sessoion12,
     topics: [
       "Global Business Strategies",

@@ -233,26 +233,6 @@ const Navbar = () => {
             </ul>
           </li>
 
-          {/* <li className="nav-item dropdown">
-            <Link
-              to="/abstract-full-paper-submission"
-              className="nav-link dropdown-toggle"
-            >
-              Paper Submission
-              <MdKeyboardArrowDown />
-            </Link>
-            <ul className="dropdown-menu">
-              <li>
-                <Link to="/abstract-full-paper-submission">
-                  Abstract/Full Paper Submission
-                </Link>
-              </li>
-              <li>
-                <Link to="/Submission-Guidelines">Submission Guidelines</Link>
-              </li>
-            </ul>
-          </li> */}
-
           <li className="nav-item">
             <Link to="/Publication" className="nav-link">
               Publication
@@ -314,9 +294,9 @@ const Navbar = () => {
           </li>
 
           <li className="nav-item" style={{ display: "block" }}>
-            <button onClick={() => navigate("/login")}>
-              <MdOutlinePerson aria-hidden="true" />
-              Login
+            <button onClick={() => navigate("/Registration-Fee")}>
+              {/* <MdOutlinePerson aria-hidden="true" /> */}
+              Register Now
             </button>
           </li>
         </ul>

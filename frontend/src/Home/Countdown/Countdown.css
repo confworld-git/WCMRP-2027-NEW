@@ -1,21 +1,25 @@
 .countdown {
   display: flex;
+  justify-content: space-between;
   gap: 15px;
   margin-top: 20px;
 }
 
 .countdown-box {
+  flex: 1;
   min-width: 60px;
   padding: 15px 20px;
   text-align: center;
-  background: #ffffff;
+  background: wheat;
+  border: 1px solid #ffffff38;
   border-radius: 8px;
   box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  user-select: none;
 }
 
 .countdown-box span {
   display: block;
-  font-size: 28px;
+  font-size: 38px;
   font-weight: 700;
   line-height: 1;
 }

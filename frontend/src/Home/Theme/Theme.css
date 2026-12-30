@@ -35,7 +35,14 @@
 
 .conference_theme > div > p {
   font-size: 14px;
-  width: 80%;
+  text-align: justify;
+  /* width: 90%; */
+  /* color: rgb(223, 223, 223); */
+  color: black;
+  background-color: white;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 20px;
 }
 
 .theme_category {

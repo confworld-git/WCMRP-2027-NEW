@@ -123,7 +123,7 @@ const Session = () => {
         <h1 className="main_head">Call for Papers & SDG Alignment</h1>
         <p
           className="Hybrid"
-          onClick={() => navigate("/Session-Tracks-&-Call-For-Papers")}
+          onClick={() => navigate("/Call-For-Papers")}
         >
           View All Topics <IoArrowForward />
         </p>

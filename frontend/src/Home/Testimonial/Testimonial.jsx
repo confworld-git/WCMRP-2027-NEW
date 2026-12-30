@@ -46,7 +46,7 @@ const TestimonialCard = ({ item }) => (
   </div>
 );
 
-const Testimonial = ({ isVertical = false, title = "What People Say" }) => (
+const Testimonial = ({ isVertical = false, title = "Voices from Our Past Delegates" }) => (
   <section className={`testimonials ${isVertical ? "is-vertical" : ""}`}>
     <div className="testimonials-inner">
       <h2>{title}</h2>

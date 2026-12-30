@@ -33,6 +33,7 @@ import Partnership from "./Partnership/Partnership";
 import ScrollToTop from "./ScrollToTop";
 import PaymentSuccess from "./PaymentSuccess/PaymentSuccess.jsx";
 import History from "./History/History.jsx";
+import RegistrationSteps from "./Home/RegistrationSteps/RegistrationSteps.jsx";
 
 import Layout from "./Layout";
 
@@ -123,6 +124,7 @@ function App() {
           <Route path="/Essential-Downloads" element={<Essential />} />
           <Route path="/Speakers" element={<Speaker />} />
           <Route path="/Registration-Fee" element={<RegistrationFee />} />
+          <Route path="/Registration-steps" element={<RegistrationSteps />} />
           <Route path="/Academic-Partnership" element={<Partnership />} />
           <Route path="/History" element={<History />} />
           <Route

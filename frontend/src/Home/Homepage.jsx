@@ -29,17 +29,17 @@ const Homepage = () => {
       <SDG />
       <Welcome />
       <Theme />
-      <PublicationList />
-      <Highlights />
-      <Session />
-      <Deadline />
-      <Guidelines />
       <Essential />
+      <Deadline />
+      <Session />
+      <Guidelines />
       <Testimonial />
       <Glimps />
+      <Highlights />
       {/* <RegistrationSteps /> */}
       <Why />
       <Proceeding />
+      <PublicationList />
     </div>
   );
 };

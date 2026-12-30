@@ -8,38 +8,15 @@
 
   position: relative;
   display: flex;
-  /* align-items: center; */
   justify-content: space-between;
   gap: clamp(24px, 4vw, 56px);
-  padding: 30px 50px;
+  padding: 50px 50px;
+  box-sizing: border-box;
   overflow: hidden;
-  color: var(--lp-ink);
-  background: linear-gradient(
-    225deg,
-    #ceeaff 0%,
-    #ebedff 18%,
-    #ffebed 40%,
-    #fff1e7 65%,
-    #fffaed 100%
-  );
-  zoom: 0.9;
-}
-
-/* soft glow behind the slider */
-.landing_page::before {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -140px;
-  top: -160px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.85),
-    transparent 65%
-  );
-  pointer-events: none;
+  background-image: url(../../assets/Images/landing1.png);
+  /* background-image: url(../../assets/Images/landing.webp); */
+  background-size: cover;
+  background-position: bottom;
 }
 
 .landing_page > div {
@@ -66,38 +43,57 @@ sup {
 .left_content > h1 {
   margin: 0;
   padding: 0;
-  font-size: clamp(28px, 3.6vw, 36px);
+  font-size: clamp(28px, 3.6vw, 34px);
   font-weight: 1000;
   letter-spacing: -0.5px;
   line-height: 45px;
-  color: var(--lp-primary);
+  color: white;
+  /* color: var(--primary); */
 }
 
-/* .left_content > h1 > span {
-  display: inline-block;
-  margin-right: 4px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background-color: var(--lp-secondary);
-  color: var(--lp-primary);
-  box-decoration-break: clone;
-} */
+.left_content > span {
+  background-color: var(--secondary);
+  color: white;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 500px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
 
-/* theme: quote-style block instead of a solid bar */
 .left_content > h3 {
   margin: 0;
-  max-width: 62ch;
   padding: 14px 18px;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.6;
   font-weight: 650;
   color: var(--lp-ink);
   background-color: var(--primary);
-  /* color: var(--secondary); */
   color: white;
   border-left: 8px solid var(--secondary);
   border-radius: 0 12px 12px 0;
   backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.left_content > h3 > i {
+  background-color: white;
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 40px;
+  width: 40px;
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.left_content > h3 > i > svg {
+  height: 25px;
+  width: 25px;
 }
 
 /* Hybrid pill with a live dot */
@@ -149,6 +145,42 @@ sup {
   color: var(--lp-ink);
 }
 
+.organizer_dtl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background-color: #ffffff;
+  padding: 15px;
+  box-sizing: border-box;
+  border-left: 8px solid #097354;
+  border-radius: 0px 10px 10px 0px;
+}
+
+.organizer_dtl > :nth-child(1) {
+  flex-shrink: 0;
+}
+
+.organizer_dtl > div > img {
+  height: 80px;
+}
+
+.organizer_dtl > div > span {
+  color: #097354;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.organizer_dtl > div > p {
+  font-size: 14px;
+  font-weight: 550;
+  color: rgb(56, 56, 56);
+  width: 100%;
+  text-wrap: wrap;
+  margin: 0;
+  padding: 6px 0px;
+}
+
 .ISBN {
   font-size: 14px;
   font-weight: 600;
@@ -172,7 +204,7 @@ sup {
   gap: 8px;
   padding: 10px 18px;
   font: inherit;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
   background-color: var(--lp-primary);
@@ -215,12 +247,28 @@ sup {
 .common-hero-slider {
   position: relative;
   width: 100%;
-  height: clamp(280px, 38vw, 440px);
+  height: clamp(280px, 38vw, 300px);
   overflow: hidden;
   border-radius: 24px;
-  border: 6px solid rgba(255, 255, 255, 0.85);
+  border: 6px solid #ffffff;
   box-shadow: 0 24px 50px -12px rgba(31, 42, 90, 0.35);
   isolation: isolate; /* keeps rounded corners clean while images move */
+}
+
+.right_content {
+  box-sizing: border-box;
+}
+
+.isbn {
+  text-align: center;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 5px;
 }
 
 .common-hero-slider .swiper,
@@ -328,13 +376,13 @@ sup {
     height: 230px;
     border-radius: 18px;
   }
-  .landing_page{
+  .landing_page {
     padding: 20px;
   }
-  .Hybrid::before{
+  .Hybrid::before {
     flex-shrink: 0;
   }
-  .Hybrid{
+  .Hybrid {
     border-radius: 15px;
   }
 }

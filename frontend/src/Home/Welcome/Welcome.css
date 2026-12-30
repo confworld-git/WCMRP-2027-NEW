@@ -30,7 +30,7 @@
 .welcome_left > h1 {
   font-family: "poppins", sans-serif;
   font-weight: 800;
-  font-size: 35px;
+  font-size: 26px;
   margin: 0;
   padding: 10px 0px;
   color: var(--primary);
@@ -41,6 +41,11 @@
   padding-top: 0px;
   margin: 0;
   text-align: justify;
+}
+
+.welcome_left > p>span{
+  color: #B600A2;
+  font-weight: 600;
 }
 
 .welcome_right {

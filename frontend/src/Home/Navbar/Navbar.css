@@ -141,7 +141,7 @@
 }
 
 .bot_nav > .navbar-logo img {
-  height: 65px;
+  height: 55px;
   cursor: pointer;
   /* transition: 0.3s; */
   object-fit: contain;
@@ -195,7 +195,7 @@
   border-radius: 60px;
   border: none;
   outline: none;
-  width: 80px;
+  /* width: 80px; */
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;

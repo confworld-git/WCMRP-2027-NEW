@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
 :root {
   box-sizing: border-box;
   --primary: #010ba8;
@@ -21,6 +23,10 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
+}
+
+h1, h2{
+  font-family: "Playfair Display", serif !important;
 }
 
 .homepage {

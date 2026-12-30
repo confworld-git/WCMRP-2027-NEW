@@ -14,15 +14,18 @@ const Welcome = () => {
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
-        <span>WELCOME TO WCMRP-2027</span>
-        <h1>WELCOME TO WCMRP - 2027</h1>
+        {/* <span>WELCOME TO WCMRP-2027</span> */}
+        <h1>ResNova 2027 – 3<sup>rd</sup> World Conference on Multidisciplinary Research (WCMRP-2027)</h1>
         <p>
-          Welcome to the 3<sup>rd</sup> World Conference on Multidisciplinary Research and
-          Practice (WCMRP-2027). This premier international conference brings
-          together leading scholars, researchers, engineers and practitioners
-          from around the globe to share breakthrough research, exchange
-          pioneering ideas and address critical challenges across diverse
-          academic fields.
+          Welcome to the{" "}
+          <span>
+            ResNova 2027 - 3<sup>rd</sup> World Conference on Multidisciplinary
+            Research and Practice (WCMRP-2027)
+          </span>
+          . This premier international conference brings together leading
+          scholars, researchers, engineers and practitioners from around the
+          globe to share breakthrough research, exchange pioneering ideas and
+          address critical challenges across diverse academic fields.
           <br />
           <br />
           <strong>Our mission</strong> is to foster cross-disciplinary

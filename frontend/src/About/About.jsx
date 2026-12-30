@@ -60,7 +60,7 @@ const About = () => {
                 addresses contemporary challenges and emerging global
                 opportunities.
               </h3>
-              <p>
+              <h3>
                 ResNova 2027 (WCMRP-2027) is an international platform dedicated
                 to advancing multidisciplinary research, scientific discovery
                 and innovative thinking. Bringing together researchers,
@@ -94,7 +94,7 @@ const About = () => {
                 conference aspires to create an environment where knowledge
                 meets innovation, collaboration drives progress, and research
                 contributes to meaningful societal and global advancement.
-              </p>
+              </h3>
               <div>
                 <div>
                   <h1>Hybrid</h1>
@@ -119,7 +119,7 @@ const About = () => {
                 Sustainable Development”
               </h1>
               <p>
-                The theme of ResNova 2027 – 3rd World Conference on
+                The theme of ResNova 2027 – 3<sup>rd</sup> World Conference on
                 Multidisciplinary Research (WCMRP-2027), “Beyond 2030:
                 Connecting Global Research, Innovation & Sustainable
                 Development,” highlights the importance of international
@@ -347,7 +347,7 @@ const About = () => {
         </div>
 
         <div className="redirection_link">
-          <h1>Ready to contribute? Submit your paper and join WCMRP-2027.</h1>
+          <h1>Ready to contribute? Submit your paper and join ResNova 3<sup>rd</sup> WCMRP 2027.</h1>
           <a href="/abstract-full-paper-submission">Submit Paper</a>
         </div>
       </div>
