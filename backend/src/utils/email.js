@@ -250,6 +250,33 @@ export const sendRegistrationAdminEmail = async (registration) => {
   ]);
 };
 
+export const sendWebinarAdminEmail = async (participant) => {
+  const template = await readFile(
+    new URL("new-webinar-registration-email.html", templatesUrl),
+    "utf8",
+  );
+  const values = {
+    _id: participant._id.toString(),
+    name: participant.name,
+    email: participant.email,
+    country: participant.country,
+    phoneNumber: participant.phoneNumber,
+    designation: participant.designation,
+    department: participant.department,
+    university: participant.university,
+    createdAt: new Date(participant.createdAt).toLocaleString(),
+  };
+
+  await sendNotifications([
+    {
+      to: process.env.ADMIN_MAIL,
+      replyTo: participant.email,
+      subject: "New webinar registration",
+      html: renderTemplate(template, values),
+    },
+  ]);
+};
+
 export const sendPaperSubmissionEmails = async (submission) => {
   const [adminTemplate, senderTemplate] = await Promise.all([
     readFile(

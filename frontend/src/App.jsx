@@ -34,6 +34,7 @@ import ScrollToTop from "./ScrollToTop";
 import PaymentSuccess from "./PaymentSuccess/PaymentSuccess.jsx";
 import History from "./History/History.jsx";
 import RegistrationSteps from "./Home/RegistrationSteps/RegistrationSteps.jsx";
+import Webinar from "./Webinar/Webinar.jsx";
 
 import Layout from "./Layout";
 
@@ -102,6 +103,7 @@ function App() {
           <Route path="/" element={<Homepage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/venue" element={<Venue />} />
+          <Route path="/Webinar" element={<Webinar />} />
           <Route path="/frequently-asked-questions" element={<Faq />} />
           <Route path="/Publication" element={<Publication />} />
           <Route path="/Committee-Members" element={<Committee />} />

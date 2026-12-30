@@ -17,6 +17,7 @@ import committeeRoutes from "./routes/CommitteeRoute.js";
 import paperRoutes from "./routes/PaperRoute.js";
 import registrationPaymentRoutes from "./routes/RegistrationPaymentRoute.js";
 import adminRoutes from "./routes/AdminRoute.js";
+import WebinarRoute from "./routes/WebinarRoute.js";
 import { handleRegistrationPaymentWebhook } from "./controllers/registrationPaymentController.js";
 
 dotenv.config();
@@ -75,6 +76,7 @@ const createApp = () => {
   app.use("/api/paper-submissions", paperRoutes);
   app.use("/api/registration-payments", registrationPaymentRoutes);
   app.use("/api/admin", adminRoutes);
+  app.use("/api/webinar", WebinarRoute);
 
   app.use((error, _req, res, next) => {
     if (res.headersSent) {

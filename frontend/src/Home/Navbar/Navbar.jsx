@@ -270,8 +270,8 @@ const Navbar = () => {
           </li>
 
           <li className="nav-item">
-            <Link to="/venue" className="nav-link">
-              Webinar
+            <Link to="/Webinar" className="nav-link">
+              Webinar <span>Free</span>
             </Link>
           </li>
 

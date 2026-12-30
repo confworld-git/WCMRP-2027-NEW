@@ -173,7 +173,7 @@ const PaperSubmit = () => {
                 id="paper-mobile"
                 name="mobile"
                 international
-                defaultCountry="IN"
+                defaultCountry="US"
                 value={phone}
                 onChange={setPhone}
                 placeholder="Enter mobile number"
