@@ -2059,7 +2059,13 @@
 
 @media (max-width: 980px) {
   .conference_registration_form.has-summary {
-    grid-template-columns: minmax(0, 1fr);
+    /* grid-template-columns: minmax(0, 1fr); */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .conference_registration_form.has-summary>*{
+    width: 100%;
   }
 
   .registration-summary {

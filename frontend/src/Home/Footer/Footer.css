@@ -296,7 +296,7 @@
   transform: translateY(-4px);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
   .upcoming-conference > div > a > img{
     height: 35px;
     border-radius: 7px;
