@@ -9,9 +9,7 @@ import {
   ScanText,
   CalendarClock,
 } from "lucide-react";
-import RegistrationSteps from "../Home/RegistrationSteps/RegistrationSteps.jsx";
 import FeeForm from "./FeeForm.jsx";
-// import Confetti from "../Confetti/Confetti.jsx";
 import Fireworks from "../Confetti/Fireworks.jsx";
 
 const RegistrationFee = () => {
@@ -22,7 +20,6 @@ const RegistrationFee = () => {
         data-aos="fade-down"
         data-aos-anchor-placement="top-bottom"
       >
-        {/* <Confetti active={true} /> */}
         <Fireworks active={true} burstKey={1} count={20} />
         <h1>
           Claim a <span>5% discount</span> on registration with CERADA's <br />{" "}
@@ -40,7 +37,8 @@ const RegistrationFee = () => {
           </a>
         </div>
       </div>
-      <div
+      <FeeForm />
+      {/* <div
         className="registration_head"
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
@@ -52,7 +50,7 @@ const RegistrationFee = () => {
           research and advance your career. Follow the steps below to complete
           your registration.
         </p>
-      </div>
+      </div> */}
       <section
         className="group_discount"
         data-aos="fade-up"
@@ -127,8 +125,6 @@ const RegistrationFee = () => {
           </div>
         </div>
       </section>
-      {/* <RegistrationSteps /> */}
-      <FeeForm />
     </div>
   );
 };

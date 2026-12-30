@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./RegistrationFee.css";
 import data from "./registrationFees.json";
 import View from "./View/View";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import {
+  BookOpenText,
+  FileText,
+  GraduationCap,
+  MapPin,
+  Microscope,
+  Presentation,
+  UsersRound,
+} from "lucide-react";
 
 const MEMBERSHIP_FEE_CENTS = 2000;
 const MEMBERSHIP_DISCOUNT_RATE = 0.05;
@@ -106,6 +115,14 @@ const addons = [
   },
 ];
 
+const addonIcons = {
+  tour: MapPin,
+  "abstract-cover": BookOpenText,
+  "format-research": FileText,
+  "format-review": FileText,
+  ppt: Presentation,
+};
+
 function FeeTable({
   title,
   columns,
@@ -172,6 +189,8 @@ function FeeTable({
 
 const FeeForm = () => {
   const navigate = useNavigate();
+  const formRef = useRef(null);
+  const [currentStep, setCurrentStep] = useState(1);
   const [fee, setFee] = useState(null);
   const [presentationType, setPresentationType] = useState("");
   const [selectedJournalId, setSelectedJournalId] = useState(null);
@@ -203,6 +222,56 @@ const FeeForm = () => {
     combinedSubtotalCents - membershipDiscountCents + membershipFeeCents;
   const convenienceCents = Math.round(subtotalCents * CONVENIENCE_FEE_RATE);
   const totalCents = subtotalCents + convenienceCents;
+  const steps = ["Your role", "Select price", "Add-ons", "Your details", "Payment"];
+
+const scrollFormToTop = () => {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const form = formRef.current;
+      if (!form) return;
+
+      const stickyHeader = document.querySelector(".navbar");
+      const headerOffset =
+        stickyHeader?.getBoundingClientRect().height ?? 0;
+
+      const top =
+        window.scrollY +
+        form.getBoundingClientRect().top -
+        headerOffset -
+        16;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+    });
+  });
+};
+
+  const goToNextStep = () => {
+    const activePanel = formRef.current?.querySelector(
+      `[data-step="${currentStep}"]`,
+    );
+    if (!activePanel) {
+      return;
+    }
+
+    if (currentStep === 2 && !fee) {
+      toast.error("Please select a registration fee.");
+      return;
+    }
+
+    const invalidControl = Array.from(
+      activePanel.querySelectorAll("[required]"),
+    ).find((control) => !control.checkValidity());
+    if (invalidControl) {
+      invalidControl.reportValidity();
+      return;
+    }
+
+    setCurrentStep((step) => Math.min(step + 1, steps.length));
+    scrollFormToTop();
+  };
 
   const handleCheckout = async (event) => {
     event.preventDefault();
@@ -408,6 +477,7 @@ const FeeForm = () => {
             setSelectedJournalId(null);
             setSelectedAddonIds([]);
             setDiscount(false);
+            setCurrentStep(1);
           } catch (error) {
             console.error("Registration payment verification failed:", error);
             toast.error(
@@ -481,173 +551,319 @@ const FeeForm = () => {
 
   return (
     <div className="registration_fees_Form">
-      <h1
-        className="main_head"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        Registration Fees
-      </h1>
-      <p
-        className="fee_ptag"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        *Note: Additional charges applicable for Scopus publication (T&C Apply)
-      </p>
+      {/* <header className="registration-intro">
+        <h1>Reserve your place</h1>
+        <p>
+          Complete your conference registration in five simple steps. Your
+          selections and total stay up to date as you go.
+        </p>
+      </header> */}
       <section
-        className="registration_fee_table"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        <FeeTable
-          {...data.physical}
-          presentationType="Physical"
-          selectedFee={fee}
-          setFee={setFee}
-          setPresentationType={setPresentationType}
-        />
-        <FeeTable
-          {...data.virtual}
-          presentationType="Virtual"
-          selectedFee={fee}
-          setFee={setFee}
-          setPresentationType={setPresentationType}
-        />
-      </section>
-      <span
-        className="warning"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        *Indicates - UG/PG students only (You have to submit a soft copy of your
-        university/college identity card as a proof)
-      </span>
-      <h1
-        className="main_head"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        Research Publication Support
-      </h1>
-      <p
-        className="fee_ptag"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        Increase the impact of your research with structured support for
-        publication in Q1, Q2, Q3, Q4 Scopus indexed journals.
-      </p>
-      <View />
-      <section
-        className="offer-grid"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        {publicationSupport.map((offer) => (
-          <div
-            className="offer-card"
-            key={offer.id}
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
-          >
-            <h3>{offer.journal}</h3>
-            <p className="offer-badge">⚡ {offer.badge}</p>
-            <p className="offer-price">${offer.offerPrice.toLocaleString()}</p>
-            <p className="offer-regular">
-              Regular: <s>${offer.regularPrice.toLocaleString()} USD</s>
-            </p>
-            <p className="offer-save">Save ${offer.save.toLocaleString()}</p>
-            <button
-              type="button"
-              className={selectedJournalId === offer.id ? "added" : ""}
-              aria-pressed={selectedJournalId === offer.id}
-              onClick={() =>
-                setSelectedJournalId((currentId) =>
-                  currentId === offer.id ? null : offer.id,
-                )
-              }
-            >
-              {selectedJournalId === offer.id ? "Added" : "Add"}
-            </button>
-          </div>
-        ))}
-      </section>
-      <h2
-        className="addons"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        Addons
-      </h2>
-      <section
-        className="service-grid"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        {addons.map((item) => {
-          const isSelected = selectedAddonIds.includes(item.id);
-
-          return (
-            <div
-              className="service-card"
-              key={item.id}
-              data-aos="fade-up"
-              data-aos-anchor-placement="top-bottom"
-            >
-              <h3>{item.title}</h3>
-              <p className="service-desc">{item.description}</p>
-              <p className="service-price">
-                ${item.price}
-                <span>{item.currency}</span>
-              </p>
-              <button
-                type="button"
-                className={isSelected ? "added" : ""}
-                aria-pressed={isSelected}
-                onClick={() =>
-                  setSelectedAddonIds((currentIds) =>
-                    isSelected
-                      ? currentIds.filter((id) => id !== item.id)
-                      : [...currentIds, item.id],
-                  )
-                }
-              >
-                {isSelected ? "Added" : "Add"}
-              </button>
-            </div>
-          );
-        })}
-      </section>
-      <h1
-        className="main_head"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        Registration Form
-      </h1>
-      <p
-        className="fee_ptag"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
-      >
-        "3<sup>rd</sup> World Conference on Multidisciplinary Research & Practices (WCMRP-2027)"
-      </p>
-      <section
-        className="conference_registration_form"
+        className="conference_registration_form has-summary"
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
         <form
+          ref={formRef}
           id="registration-form"
           className="conf-form"
           onSubmit={handleCheckout}
         >
+          <nav className="registration-stepper" aria-label="Registration steps">
+            {steps.map((label, index) => {
+              const stepNumber = index + 1;
+              const isComplete = stepNumber < currentStep;
+
+              return (
+                <button
+                  className={`registration-stepper__step${stepNumber === currentStep ? " is-active" : ""}${isComplete ? " is-complete" : ""}`}
+                  key={label}
+                  type="button"
+                  aria-current={stepNumber === currentStep ? "step" : undefined}
+                  onClick={() => {
+                    if (stepNumber < currentStep) {
+                      setCurrentStep(stepNumber);
+                    }
+                  }}
+                  disabled={stepNumber >= currentStep}
+                >
+                  <span className="registration-stepper__number">
+                    {stepNumber}
+                  </span>
+                  <span className="registration-stepper__label">{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           <section
-            className="conf-form__grid"
-            data-aos="fade-up"
-            data-aos-anchor-placement="top-bottom"
+            className="registration-step-panel"
+            data-step="1"
+            hidden={currentStep !== 1}
           >
+            <h2 className="registration-step-panel__title">
+              Choose your participant profile
+            </h2>
+            <div className="conf-form__grid">
+              <fieldset className="participant-roles">
+                <legend className="participant-roles__legend">
+                  Participant Category
+                </legend>
+                <div className="participant-roles__grid">
+                  {[
+                    {
+                      value: "Academicians",
+                      icon: BookOpenText,
+                      description: "Faculty and academic professionals",
+                    },
+                    {
+                      value: "Delegates",
+                      icon: UsersRound,
+                      description: "Industry professionals and attendees",
+                    },
+                    {
+                      value: "Research scholars",
+                      icon: Microscope,
+                      description: "Researchers and PhD candidates",
+                    },
+                    {
+                      value: "Student",
+                      icon: GraduationCap,
+                      description: "Undergraduate and postgraduate students",
+                    },
+                  ].map((role, index) => {
+                    const RoleIcon = role.icon;
+
+                    return (
+                      <label className="participant-role" key={role.value}>
+                        <input
+                          type="radio"
+                          name="participant_category"
+                          value={role.value}
+                          required={currentStep === 1 && index === 0}
+                        />
+                        <span
+                          className="participant-role__marker"
+                          aria-hidden="true"
+                        >
+                          <RoleIcon size={20} strokeWidth={1.8} />
+                        </span>
+                        <span className="participant-role__copy">
+                          <strong>{role.value}</strong>
+                        </span>
+                        <span
+                          className="participant-role__check"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="conf-form__group conf-form__fieldset role-choice-fieldset">
+                <legend className="conf-form__label">
+                  Presentation format
+                </legend>
+                <div className="conf-form__choices">
+                  <label className="conf-form__choice">
+                    <input
+                      type="radio"
+                      name="presentation_Category"
+                      value="oral"
+                      required={currentStep === 1}
+                    />
+                    <span>
+                      <strong>Oral</strong>
+                    </span>
+                  </label>
+                  <label className="conf-form__choice">
+                    <input
+                      type="radio"
+                      name="presentation_Category"
+                      value="poster"
+                    />
+                    <span>
+                      <strong>Poster</strong>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset className="conf-form__group conf-form__fieldset role-choice-fieldset">
+                <legend className="conf-form__label">Attendance type</legend>
+                <div className="conf-form__choices">
+                  {["Virtual", "Physical"].map((type) => (
+                    <label className="conf-form__choice" key={type}>
+                      <input
+                        type="radio"
+                        name="presentation_Type"
+                        value={type}
+                        required={currentStep === 1}
+                        checked={presentationType === type}
+                        onChange={() => {
+                          setPresentationType(type);
+                          setFee((currentFee) =>
+                            currentFee?.presentationType === type
+                              ? currentFee
+                              : null,
+                          );
+                        }}
+                      />
+                      <span>
+                        <strong>{type}</strong>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <section
+            className="registration-step-panel"
+            data-step="2"
+            hidden={currentStep !== 2}
+          >
+            <h2 className="registration-step-panel__title">Select price</h2>
+            {presentationType ? (
+              <section className="registration_fee_table">
+                <FeeTable
+                  {...(presentationType === "Physical"
+                    ? data.physical
+                    : data.virtual)}
+                  presentationType={presentationType}
+                  selectedFee={fee}
+                  setFee={setFee}
+                  setPresentationType={setPresentationType}
+                />
+              </section>
+            ) : (
+              <p className="registration-step-panel__hint">
+                Go back to “Your role” and select a presentation type to view
+                the available prices.
+              </p>
+            )}
+            <span className="warning">
+              *Indicates - UG/PG students only (You have to submit a soft copy
+              of your university/college identity card as a proof)
+            </span>
+          </section>
+
+          <section
+            className="registration-step-panel"
+            data-step="3"
+            hidden={currentStep !== 3}
+          >
+            <h2 className="registration-step-panel__title">Add-ons</h2>
+            <h3 className="registration-step-panel__subtitle">
+              Research Publication Support
+            </h3>
+            <p className="fee_ptag">
+              Increase the impact of your research with structured support for
+              publication in Q1, Q2, Q3, Q4 Scopus indexed journals.
+            </p>
+            <View />
+            <section className="offer-grid">
+              {publicationSupport.map((offer) => {
+                const isSelected = selectedJournalId === offer.id;
+
+                return (
+                  <article
+                    className={`offer-card${isSelected ? " is-selected" : ""}`}
+                    key={offer.id}
+                  >
+                    <div className="offer-card__topline">
+                      <span className="offer-card__icon" aria-hidden="true">
+                        <BookOpenText size={19} strokeWidth={1.8} />
+                      </span>
+                      <span className="offer-badge">{offer.badge}</span>
+                    </div>
+                    <h3>{offer.journal}</h3>
+                    <div className="offer-card__pricing">
+                      <p className="offer-price">
+                        ${offer.offerPrice.toLocaleString()}
+                        <span>USD</span>
+                      </p>
+                      <p className="offer-regular">
+                        Regular <s>${offer.regularPrice.toLocaleString()}</s>
+                      </p>
+                    </div>
+                    <p className="offer-save">
+                      <span>You save</span>
+                      <strong>${offer.save.toLocaleString()}</strong>
+                    </p>
+                    <button
+                      type="button"
+                      className={isSelected ? "added" : ""}
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        setSelectedJournalId((currentId) =>
+                          currentId === offer.id ? null : offer.id,
+                        )
+                      }
+                    >
+                      {isSelected ? "Added to registration" : "Add journal support"}
+                    </button>
+                  </article>
+                );
+              })}
+            </section>
+            <h3 className="registration-step-panel__subtitle">
+              Additional services
+            </h3>
+            <section className="service-grid">
+              {addons.map((item) => {
+                const isSelected = selectedAddonIds.includes(item.id);
+                const ServiceIcon = addonIcons[item.id];
+
+                return (
+                  <article
+                    className={`service-card${isSelected ? " is-selected" : ""}`}
+                    key={item.id}
+                  >
+                    <div className="service-card__heading">
+                      <span className="service-card__icon" aria-hidden="true">
+                        <ServiceIcon size={20} strokeWidth={1.8} />
+                      </span>
+                      <div>
+                        <h3>{item.title}</h3>
+                        <p className="service-desc">{item.description}</p>
+                      </div>
+                    </div>
+                    <p className="service-price">
+                      ${item.price}
+                      <span>{item.currency}</span>
+                    </p>
+                    <button
+                      type="button"
+                      className={isSelected ? "added" : ""}
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        setSelectedAddonIds((currentIds) =>
+                          isSelected
+                            ? currentIds.filter((id) => id !== item.id)
+                            : [...currentIds, item.id],
+                        )
+                      }
+                    >
+                      {isSelected ? "Added to registration" : "Add service"}
+                    </button>
+                  </article>
+                );
+              })}
+            </section>
+          </section>
+
+          <section
+            className="registration-step-panel"
+            data-step="4"
+            hidden={currentStep !== 4}
+          >
+            <h2 className="registration-step-panel__title">Your details</h2>
+            <div className="conf-form__grid">
             <div className="conf-form__group">
               <label className="conf-form__label" htmlFor="title">
                 Title
@@ -657,7 +873,7 @@ const FeeForm = () => {
                 id="title"
                 name="Title"
                 defaultValue=""
-                required
+                required={currentStep === 4}
               >
                 <option value="" disabled>
                   Select Title
@@ -680,7 +896,7 @@ const FeeForm = () => {
                 type="text"
                 name="first_name"
                 placeholder="First Name"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -694,7 +910,7 @@ const FeeForm = () => {
                 type="text"
                 name="last_name"
                 placeholder="Last Name"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -708,7 +924,7 @@ const FeeForm = () => {
                 type="text"
                 name="certificate_name"
                 placeholder="Certificate Name"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -722,7 +938,7 @@ const FeeForm = () => {
                 type="date"
                 name="DOB"
                 max="2020-01-01"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -736,7 +952,7 @@ const FeeForm = () => {
                 type="text"
                 name="nationality"
                 placeholder="Nationality"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -750,7 +966,7 @@ const FeeForm = () => {
                 type="text"
                 name="department"
                 placeholder="Department"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -764,7 +980,7 @@ const FeeForm = () => {
                 type="text"
                 name="institution"
                 placeholder="Institution"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -778,7 +994,7 @@ const FeeForm = () => {
                 type="tel"
                 name="number"
                 placeholder="Mobile Number with Country Code"
-                required
+                required={currentStep === 4}
               />
             </div>
 
@@ -792,186 +1008,165 @@ const FeeForm = () => {
                 type="email"
                 name="email"
                 placeholder="E-mail"
-                required
+                required={currentStep === 4}
               />
             </div>
-
-            <div className="conf-form__group conf-form__group--full">
-              <label
-                className="conf-form__label"
-                htmlFor="participant_category"
-              >
-                Participant Category
-              </label>
-              <select
-                className="conf-form__control"
-                id="participant_category"
-                name="participant_category"
-                defaultValue=""
-                required
-              >
-                <option value="" disabled>
-                  Select Participant Category
-                </option>
-                <option>Academicians</option>
-                <option>Delegates</option>
-                <option>Research scholars</option>
-                <option>Student</option>
-              </select>
             </div>
-
-            <fieldset className="conf-form__group conf-form__fieldset">
-              <legend className="conf-form__label">
-                Presentation Category
-              </legend>
-              <div className="conf-form__choices">
-                <label className="conf-form__choice">
-                  <input
-                    type="radio"
-                    name="presentation_Category"
-                    value="oral"
-                    required
-                  />
-                  <span>Oral</span>
-                </label>
-                <label className="conf-form__choice">
-                  <input
-                    type="radio"
-                    name="presentation_Category"
-                    value="poster"
-                  />
-                  <span>Poster</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset className="conf-form__group conf-form__fieldset">
-              <legend className="conf-form__label">Presentation Type</legend>
-              <div className="conf-form__choices">
-                <label className="conf-form__choice">
-                  <input
-                    type="radio"
-                    name="presentation_Type"
-                    value="Virtual"
-                    required
-                    checked={presentationType === "Virtual"}
-                    onChange={() => {
-                      setPresentationType("Virtual");
-                      setFee((currentFee) =>
-                        currentFee?.presentationType === "Virtual"
-                          ? currentFee
-                          : null,
-                      );
-                    }}
-                  />
-                  <span>Virtual</span>
-                </label>
-                <label className="conf-form__choice">
-                  <input
-                    type="radio"
-                    name="presentation_Type"
-                    value="Physical"
-                    checked={presentationType === "Physical"}
-                    onChange={() => {
-                      setPresentationType("Physical");
-                      setFee((currentFee) =>
-                        currentFee?.presentationType === "Physical"
-                          ? currentFee
-                          : null,
-                      );
-                    }}
-                  />
-                  <span>Physical</span>
-                </label>
-              </div>
-            </fieldset>
           </section>
-        </form>
-        <div
-          className="checkout"
-          data-aos="fade-up"
-          data-aos-anchor-placement="top-bottom"
-        >
-          <div className="discount">
-            <div>
-              <h1>Premium Membership (20 USD)</h1>
-              <p>Get 5% discount on registration fee</p>
-              <span>Fee: $20</span>
-            </div>
-            <label className="switch">
-              <input
-                type="checkbox"
-                checked={discount}
-                onChange={(event) => setDiscount(event.target.checked)}
-              />
-              <span className="slider"></span>
-            </label>
-          </div>
-          <div className="price-breakdown">
-            <h1>Price Breakdown</h1>
-            <div className="price-breakdown__rows">
-              <p className="price-breakdown__row">
-                <span>Base Registration Fee:</span>
-                <strong>
-                  {fee ? formatCurrency(registrationFeeCents) : "Not selected"}
-                </strong>
-              </p>
-              {selectedJournal && (
-                <p className="price-breakdown__row">
-                  <span>Journal Support ({selectedJournal.journal}):</span>
-                  <strong>+ {formatCurrency(journalSupportCents)}</strong>
-                </p>
-              )}
-              {selectedAddons.length > 0 && (
-                <p className="price-breakdown__row">
-                  <span>Add-ons ({selectedAddons.length} selected):</span>
-                  <strong>+ {formatCurrency(addonsCents)}</strong>
-                </p>
-              )}
-              <p className="price-breakdown__row price-breakdown__row--emphasis">
-                <span>Combined Subtotal:</span>
-                <strong>{formatCurrency(combinedSubtotalCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Membership Discount (5%):</span>
-                <strong>- {formatCurrency(membershipDiscountCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Membership Fee:</span>
-                <strong>+ {formatCurrency(membershipFeeCents)}</strong>
-              </p>
-              <p className="price-breakdown__row price-breakdown__row--emphasis">
-                <span>Subtotal:</span>
-                <strong>{formatCurrency(subtotalCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Bank Convenience Charge (6%):</span>
-                <strong>{formatCurrency(convenienceCents)}</strong>
-              </p>
-              <p className="price-breakdown__row price-breakdown__row--total">
-                <span>Total Amount:</span>
-                <strong>{formatCurrency(totalCents)}</strong>
-              </p>
-              <span className="t-c">
-                <input
-                  type="checkbox"
-                  name="termsAccepted"
-                  value="true"
-                  form="registration-form"
-                  required
-                />
-                I agree to the Terms and Conditions
+
+          <section
+            className="registration-step-panel"
+            data-step="5"
+            hidden={currentStep !== 5}
+          >
+            <h2 className="registration-step-panel__title">Payment</h2>
+            <div className="payment-review">
+              <span className="payment-review__icon" aria-hidden="true">
+                05
               </span>
+              <h3>Your registration is ready for payment</h3>
+              <p>
+                Review the live breakdown on the right, accept the terms, then
+                continue to secure checkout.
+              </p>
+              <div className="payment-review__secure">
+                <span aria-hidden="true">✓</span>
+                Secure payment powered by Razorpay
+              </div>
             </div>
+          </section>
+
+          <div className="registration-step-navigation">
             <button
-              type="submit"
-              form="registration-form"
-              disabled={isCheckingOut}
+              className="registration-step-navigation__button registration-step-navigation__button--back"
+              type="button"
+              onClick={() => {
+                setCurrentStep((step) => Math.max(step - 1, 1));
+                scrollFormToTop();
+              }}
+              disabled={currentStep === 1 || isCheckingOut}
             >
-              {isCheckingOut ? "Opening Checkout..." : "Checkout"}
+              Back
             </button>
+            {currentStep < steps.length && (
+              <button
+                className="registration-step-navigation__button"
+                type="button"
+                onClick={goToNextStep}
+              >
+                Continue
+              </button>
+            )}
           </div>
-        </div>
+        </form>
+        <aside
+          className="registration-summary"
+          aria-label="Registration price breakdown"
+        >
+            <div className="registration-summary__header">
+              <span>YOUR REGISTRATION</span>
+              <h2>Price breakdown</h2>
+            </div>
+            <div className="registration-summary__body">
+              <div className="registration-summary__membership">
+                <div>
+                  <h3>Premium Membership</h3>
+                  <p>Save 5% on your registration fee</p>
+                  <span>$20 membership fee</span>
+                </div>
+                <label className="switch">
+                  <input
+                    type="checkbox"
+                    checked={discount}
+                    onChange={(event) => setDiscount(event.target.checked)}
+                    aria-label="Add Premium Membership for $20 and get 5% off"
+                  />
+                  <span className="slider"></span>
+                </label>
+              </div>
+              <div className="registration-summary__rows">
+                <p className="price-breakdown__row">
+                  <span>Registration</span>
+                  <strong>
+                    {fee
+                      ? formatCurrency(registrationFeeCents)
+                      : "Select in step 2"}
+                  </strong>
+                </p>
+                {selectedJournal && (
+                  <p className="price-breakdown__row">
+                    <span>Journal support</span>
+                    <strong>+ {formatCurrency(journalSupportCents)}</strong>
+                  </p>
+                )}
+                {selectedAddons.map((item) => (
+                  <p className="price-breakdown__row" key={item.id}>
+                    <span>{item.title}</span>
+                    <strong>+ {formatCurrency(item.price * 100)}</strong>
+                  </p>
+                ))}
+                <p className="price-breakdown__row">
+                  <span>Membership discount</span>
+                  <strong>- {formatCurrency(membershipDiscountCents)}</strong>
+                </p>
+                <p className="price-breakdown__row">
+                  <span>Membership fee</span>
+                  <strong>+ {formatCurrency(membershipFeeCents)}</strong>
+                </p>
+                <p className="price-breakdown__row">
+                  <span>Subtotal</span>
+                  <strong>{formatCurrency(subtotalCents)}</strong>
+                </p>
+                <p className="price-breakdown__row">
+                  <span>Bank charge (6%)</span>
+                  <strong>{formatCurrency(convenienceCents)}</strong>
+                </p>
+              </div>
+              <div className="registration-summary__total">
+                <span>{fee ? "Total due" : "Estimated total"}</span>
+                <strong>{formatCurrency(totalCents)}</strong>
+              </div>
+              {!fee && (
+                <p className="registration-summary__note">
+                  Choose your registration price in step 2 to complete this
+                  estimate.
+                </p>
+              )}
+              {currentStep === 5 && (
+                <>
+                  <label className="t-c">
+                    <input
+                      type="checkbox"
+                      name="termsAccepted"
+                      value="true"
+                      form="registration-form"
+                      required
+                    />
+                    <span>
+                      I agree to the{" "}
+                      <a
+                        href="/Terms-and-Conditions"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Terms and Conditions
+                      </a>
+                    </span>
+                  </label>
+                  <button
+                    className="registration-summary__checkout"
+                    type="submit"
+                    form="registration-form"
+                    disabled={isCheckingOut}
+                  >
+                    {isCheckingOut
+                      ? "Opening checkout..."
+                      : "Continue to payment"}
+                  </button>
+                </>
+              )}
+            </div>
+          </aside>
       </section>
     </div>
   );
