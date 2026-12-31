@@ -23,6 +23,15 @@
     <script type="text/javascript">
       var Tawk_API = Tawk_API || {},
         Tawk_LoadStart = new Date();
+
+      // Moves the chat button up so it doesn't cover your buttons
+      Tawk_API.customStyle = {
+        visibility: {
+          desktop: { position: "br", xOffset: 20, yOffset: 20 },
+          mobile: { position: "br", xOffset: 50, yOffset: 80 },
+        },
+      };
+
       (function () {
         var s1 = document.createElement("script"),
           s0 = document.getElementsByTagName("script")[0];

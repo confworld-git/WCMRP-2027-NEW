@@ -192,7 +192,12 @@ export const createRegistrationOrder = async (req, res) => {
 
     let adminNotificationSent = true;
     try {
-      await sendRegistrationAdminEmail(registration);
+      await sendRegistrationAdminEmail(registration, {
+        selection: pricing.selection,
+        orderId: order.id,
+        amount: order.amount,
+        currency: order.currency,
+      });
     } catch (error) {
       adminNotificationSent = false;
       console.error("Registration admin email delivery failed:", error);

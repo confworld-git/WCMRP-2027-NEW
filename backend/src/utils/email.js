@@ -230,14 +230,29 @@ export const sendBrochureAdminEmail = async (brochureRequest) => {
   ]);
 };
 
-export const sendRegistrationAdminEmail = async (registration) => {
+export const sendRegistrationAdminEmail = async (registration, payment) => {
   const template = await readFile(
     new URL("new-registration-email.html", templatesUrl),
     "utf8",
   );
+  const { selection, orderId, amount, currency } = payment;
   const values = {
     ...registration,
     fullName: `${registration.title} ${registration.firstName} ${registration.lastName}`,
+    selectionPresentationType: selection.presentationType,
+    feeCategory: selection.feeCategory,
+    feePeriod: selection.feePeriod,
+    journalId: selection.journalId || "None",
+    addonIds: selection.addonIds.length
+      ? selection.addonIds.join(", ")
+      : "None",
+    membership: selection.membership ? "Selected" : "Not selected",
+    orderId,
+    amount: new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency,
+    }).format(amount / 100),
+    currency,
   };
 
   await sendNotifications([
