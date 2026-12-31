@@ -235,38 +235,23 @@ const FeeForm = () => {
   const selectedCategoryFee = categoryFees.find(
     (item) => item.category === selectedCategory,
   );
-  const publicationFee =
+  const attendanceFees = selectedCategoryFee?.[attendanceMode.toLowerCase()];
+  const feeColumns = (
     attendanceMode === "Physical"
-      ? selectedCategoryFee?.physical["Presentation + Scopus Publication"]
-      : selectedCategoryFee?.virtual["Presentation + Scopus Publication"];
-  const hasPublicationFee = typeof publicationFee === "number";
-  const feeColumns = [
-    ...(attendanceMode === "Physical"
-      ? ["earlyBird", "standard", "onSpot"]
-      : ["standard"]),
-    ...(hasPublicationFee ? ["Presentation + Scopus Publication"] : []),
-  ];
-  const feeRows = selectedCategoryFee
-    ? [
-        {
-          id: selectedCategoryFee.id,
-          category: selectedCategoryFee.category,
-          note: selectedCategoryFee.note,
-          fees:
-            attendanceMode === "Physical"
-              ? [
-                  selectedCategoryFee.physical.earlyBird,
-                  selectedCategoryFee.physical.standard,
-                  selectedCategoryFee.physical.onSpot,
-                  ...(hasPublicationFee ? [publicationFee] : []),
-                ]
-              : [
-                  selectedCategoryFee.virtual.standard,
-                  ...(hasPublicationFee ? [publicationFee] : []),
-                ],
-        },
-      ]
-    : [];
+      ? ["earlyBird", "standard", "onSpot", "Presentation + Scopus Publication"]
+      : ["standard", "Presentation + Scopus Publication"]
+  ).filter((column) => typeof attendanceFees?.[column] === "number");
+  const feeRows =
+    selectedCategoryFee && feeColumns.length > 0
+      ? [
+          {
+            id: selectedCategoryFee.id,
+            category: selectedCategoryFee.category,
+            note: selectedCategoryFee.note,
+            fees: feeColumns.map((column) => attendanceFees[column]),
+          },
+        ]
+      : [];
   const registrationFeeCents = Math.round((fee?.amount ?? 0) * 100);
   const journalSupportCents = Math.round(
     (selectedJournal?.offerPrice ?? 0) * 100,
@@ -285,6 +270,9 @@ const FeeForm = () => {
     combinedSubtotalCents - membershipDiscountCents + membershipFeeCents;
   const convenienceCents = Math.round(subtotalCents * CONVENIENCE_FEE_RATE);
   const totalCents = subtotalCents + convenienceCents;
+  const hasSelectedPrices = Boolean(
+    fee || selectedJournal || selectedAddons.length || discount,
+  );
   const steps = [
     "Your role",
     "Select price",
@@ -1183,8 +1171,10 @@ const FeeForm = () => {
               </span>
               <h3>Your registration is ready for payment</h3>
               <p>
-                Review the live breakdown on the right, accept the terms, then
-                continue to secure checkout.
+                Review the live breakdown{" "}
+                <span className="right_txt">to the right</span>
+                <span className="bottom_txt">below</span>. Accept the terms,
+                then continue to secure checkout.
               </p>
               <div className="payment-review__secure">
                 <span aria-hidden="true">✓</span>
@@ -1243,14 +1233,12 @@ const FeeForm = () => {
               </label>
             </div>
             <div className="registration-summary__rows">
-              <p className="price-breakdown__row">
-                <span>Registration</span>
-                <strong>
-                  {fee
-                    ? formatCurrency(registrationFeeCents)
-                    : "Select in step 2"}
-                </strong>
-              </p>
+              {fee && (
+                <p className="price-breakdown__row">
+                  <span>Registration</span>
+                  <strong>{formatCurrency(registrationFeeCents)}</strong>
+                </p>
+              )}
               {selectedJournal && (
                 <p className="price-breakdown__row">
                   <span>Journal support</span>
@@ -1263,27 +1251,37 @@ const FeeForm = () => {
                   <strong>+ {formatCurrency(item.price * 100)}</strong>
                 </p>
               ))}
-              <p className="price-breakdown__row">
-                <span>Membership discount</span>
-                <strong>- {formatCurrency(membershipDiscountCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Membership fee</span>
-                <strong>+ {formatCurrency(membershipFeeCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Subtotal</span>
-                <strong>{formatCurrency(subtotalCents)}</strong>
-              </p>
-              <p className="price-breakdown__row">
-                <span>Bank charge (6%)</span>
-                <strong>{formatCurrency(convenienceCents)}</strong>
-              </p>
+              {membershipDiscountCents > 0 && (
+                <p className="price-breakdown__row">
+                  <span>Membership discount</span>
+                  <strong>- {formatCurrency(membershipDiscountCents)}</strong>
+                </p>
+              )}
+              {membershipFeeCents > 0 && (
+                <p className="price-breakdown__row">
+                  <span>Membership fee</span>
+                  <strong>+ {formatCurrency(membershipFeeCents)}</strong>
+                </p>
+              )}
+              {hasSelectedPrices && (
+                <>
+                  <p className="price-breakdown__row">
+                    <span>Subtotal</span>
+                    <strong>{formatCurrency(subtotalCents)}</strong>
+                  </p>
+                  <p className="price-breakdown__row">
+                    <span>Bank charge (6%)</span>
+                    <strong>{formatCurrency(convenienceCents)}</strong>
+                  </p>
+                </>
+              )}
             </div>
-            <div className="registration-summary__total">
-              <span>{fee ? "Total due" : "Estimated total"}</span>
-              <strong>{formatCurrency(totalCents)}</strong>
-            </div>
+            {hasSelectedPrices && (
+              <div className="registration-summary__total">
+                <span>{fee ? "Total due" : "Estimated total"}</span>
+                <strong>{formatCurrency(totalCents)}</strong>
+              </div>
+            )}
             {!fee && (
               <p className="registration-summary__note">
                 Choose your registration price in step 2 to complete this

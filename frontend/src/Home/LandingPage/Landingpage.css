@@ -13,10 +13,11 @@
   padding: 50px 50px;
   box-sizing: border-box;
   overflow: hidden;
-  background-image: url(../../assets/Images/landing1.png);
+  background-image: url(../../assets/Images/landing.png);
   /* background-image: url(../../assets/Images/landing.webp); */
   background-size: cover;
-  background-position: bottom;
+  background-position: top;
+  z-index: 0;
 }
 
 .landing_page > div {
@@ -38,6 +39,7 @@ sup {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
+  position: relative;
 }
 
 .left_content > h1 {
@@ -52,7 +54,7 @@ sup {
 }
 
 .left_content > span {
-  background-color: var(--secondary);
+  background-color: #B600A2;
   color: white;
   font-weight: 600;
   padding: 8px 14px;
@@ -257,6 +259,7 @@ sup {
 
 .right_content {
   box-sizing: border-box;
+  position: relative;
 }
 
 .isbn {
@@ -394,4 +397,15 @@ sup {
   .venue > button {
     transition: none;
   }
+}
+
+.cover-layer{
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.11);
+  z-index: -1;
+  top: 0;
+  right: 0;
+  backdrop-filter: blur(2px);
 }

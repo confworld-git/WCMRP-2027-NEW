@@ -10,7 +10,10 @@
   min-width: 60px;
   padding: 15px 20px;
   text-align: center;
-  background: wheat;
+  /* background: wheat; */
+  background-color: var(--primary);
+  /* color: var(--primary); */
+  color: white;
   border: 1px solid #ffffff38;
   border-radius: 8px;
   box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;

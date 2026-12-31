@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./Countdown.css"
+import "./Countdown.css";
 
 const Countdown = () => {
   const targetDate = new Date("May 24, 2027 00:00:00").getTime();
@@ -35,7 +35,11 @@ const Countdown = () => {
   }, []);
 
   return (
-    <div className="countdown">
+    <div
+      className="countdown"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
       <div className="countdown-box">
         <span>{timeLeft.days}</span>
         <small>Days</small>

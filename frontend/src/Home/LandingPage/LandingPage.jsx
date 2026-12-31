@@ -18,6 +18,7 @@ const LandingPage = () => {
 
   return (
     <div className="landing_page">
+      <section className="cover-layer"></section>
       <div
         className="left_content"
         data-aos="fade-up"
@@ -102,7 +103,6 @@ const LandingPage = () => {
           </svg>
           <strong>ISBN:</strong> 978-63-277645-3-5{" "}
         </p>
-        {/* <Countdown /> */}
       </div>
       <div className="right_content">
         <div

@@ -295,7 +295,6 @@ const Navbar = () => {
 
           <li className="nav-item" style={{ display: "block" }}>
             <button onClick={() => navigate("/Registration-Fee")}>
-              {/* <MdOutlinePerson aria-hidden="true" /> */}
               Register Now
             </button>
           </li>

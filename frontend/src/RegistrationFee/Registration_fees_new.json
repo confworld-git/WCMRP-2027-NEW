@@ -9,14 +9,24 @@
         "id": "academician",
         "category": "Academicians / Delegates / Research Scholars (Presentation Only)",
         "note": "",
-        "physical": { "earlyBird": 475, "standard": 500, "onSpot": 600, "Presentation + Scopus Publication": 999 },
+        "physical": {
+          "earlyBird": 475,
+          "standard": 500,
+          "onSpot": 600,
+          "Presentation + Scopus Publication": 999
+        },
         "virtual": { "standard": 150, "Presentation + Scopus Publication": 999 }
       },
       {
         "id": "student",
-        "category": "Student (Presentation Only)",
+        "category": "UG/PG Students (Presentation Only)",
         "note": "",
-        "physical": { "earlyBird": 450, "standard": 475, "onSpot": 575, "Presentation + Scopus Publication": 999 },
+        "physical": {
+          "earlyBird": 450,
+          "standard": 475,
+          "onSpot": 575,
+          "Presentation + Scopus Publication": 999
+        },
         "virtual": { "standard": 125, "Presentation + Scopus Publication": 999 }
       }
     ]
@@ -46,7 +56,7 @@
         "id": "plenary",
         "category": "Plenary Speaker",
         "note": "",
-        "physical": { "earlyBird": 399, "standard": 399, "onSpot": 399 },
+        "physical": { "standard": 399 },
         "virtual": { "standard": 299 }
       }
     ]

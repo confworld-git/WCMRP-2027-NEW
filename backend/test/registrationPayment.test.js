@@ -70,7 +70,7 @@ test("calculates the common Scopus fee and role-specific virtual fees", () => {
   const scopusPricing = calculateRegistrationAmount(
     {
       presentationType: "Virtual",
-      feeCategory: "Student (Presentation Only)",
+      feeCategory: "UG/PG Students (Presentation Only)",
       feePeriod: "Presentation + Scopus Publication",
       journalId: null,
       addonIds: [],
@@ -93,7 +93,7 @@ test("calculates the common Scopus fee and role-specific virtual fees", () => {
     {
       presentationType: "Physical",
       feeCategory: "Plenary Speaker",
-      feePeriod: "onSpot",
+      feePeriod: "standard",
       journalId: null,
       addonIds: [],
       membership: false,
@@ -119,6 +119,24 @@ test("rejects fee categories that do not belong to the selected role", () => {
           membership: false,
         },
         "Presenter",
+      ),
+    /selected registration fee is not valid/,
+  );
+});
+
+test("rejects plenary periods not present in the current fee catalog", () => {
+  assert.throws(
+    () =>
+      calculateRegistrationAmount(
+        {
+          presentationType: "Physical",
+          feeCategory: "Plenary Speaker",
+          feePeriod: "onSpot",
+          journalId: null,
+          addonIds: [],
+          membership: false,
+        },
+        "Plenary Speaker",
       ),
     /selected registration fee is not valid/,
   );

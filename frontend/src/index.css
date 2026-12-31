@@ -25,7 +25,8 @@ body {
   width: 100%;
 }
 
-h1, h2{
+h1,
+h2 {
   font-family: "Playfair Display", serif !important;
 }
 
@@ -191,9 +192,35 @@ body::-webkit-scrollbar-thumb {
   gap: 10px;
   width: fit-content;
   position: fixed;
-  right: 20px;
+  right: 50%;
+  transform: translateX(50%);
   bottom: 20px;
   z-index: 9999;
+}
+
+.whatsapp-button {
+  /* font-size: 25px; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  transition: all 0.2s ease;
+  background-color: #25d365;
+  color: white;
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  z-index: 9999;
+}
+
+.whatsapp-button > svg {
+  height: 24px;
+  width: 24px;
 }
 
 .floating_button > a {

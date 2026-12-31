@@ -10,7 +10,7 @@ const feeTables = {
         onSpot: 600,
         "Presentation + Scopus Publication": 999,
       },
-      "Student (Presentation Only)": {
+      "UG/PG Students (Presentation Only)": {
         earlyBird: 450,
         standard: 475,
         onSpot: 575,
@@ -22,7 +22,7 @@ const feeTables = {
         standard: 150,
         "Presentation + Scopus Publication": 999,
       },
-      "Student (Presentation Only)": {
+      "UG/PG Students (Presentation Only)": {
         standard: 125,
         "Presentation + Scopus Publication": 999,
       },
@@ -45,9 +45,7 @@ const feeTables = {
   "Plenary Speaker": {
     Physical: {
       "Plenary Speaker": {
-        earlyBird: 399,
         standard: 399,
-        onSpot: 399,
       },
     },
     Virtual: {

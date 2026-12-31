@@ -5,6 +5,7 @@ import SEO from "./SEO";
 import { conferenceEventSchema, SITE_URL } from "./seoSchemas";
 import registrationFees from "./RegistrationFee/Registrationfees.json";
 import "./public-responsive.css";
+import { SiWhatsapp } from "react-icons/si";
 
 const registrationPrices = [
   ...registrationFees.physical.rows.flatMap(({ fees }) => fees),
@@ -173,6 +174,13 @@ function Layout() {
             <a href="/abstract-full-paper-submission">Submit Paper</a>
             <a href="/Registration-Fee">Register Now</a>
           </div>
+          <a
+            href="https://www.whatsapp.com/channel/0029VbCQG5z4inos7Mt6r61W"
+            target="_blank"
+            className="whatsapp-button"
+          >
+            <SiWhatsapp />
+          </a>
         </div>
       )}
     </>

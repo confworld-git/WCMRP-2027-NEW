@@ -26,6 +26,7 @@ const quickLinks = [
       href: "/Session-Tracks-&-Call-For-Papers",
     },
     { label: "Enquiries", href: "/contact" },
+    { label: "Webinar", href: "/Webinar" },
   ],
   [
     { label: "Instructions", href: "/Registration-Instructions" },
@@ -39,6 +40,10 @@ const quickLinks = [
     {
       label: "Submission",
       href: "/organizing-committee-member-form",
+    },
+    {
+      label: "History",
+      href: "/History",
     },
   ],
 ];
