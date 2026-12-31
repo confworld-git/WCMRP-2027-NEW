@@ -38,7 +38,7 @@ const routes = [
   "/frequently-asked-questions",
   "/Publication",
   "/Committee-Members",
-  "/Session-Tracks-&-Call-For-Papers",
+  "/Call-For-Papers",
   "/About-WCMRP",
   "/About-Organizer",
   "/Submission-Guidelines",
@@ -51,6 +51,8 @@ const routes = [
   "/Academic-Partnership",
   "/abstract-full-paper-submission",
   "/organizing-committee-member-form",
+  "/History",
+  "/Webinar",
 ];
 
 const escapeAttr = (value) =>

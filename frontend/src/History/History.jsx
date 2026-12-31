@@ -5,6 +5,7 @@ import wcmrp25 from "../assets/past-conference/wcmrp-2025/wcmrp.jpg";
 import wcmrp26 from "../assets/past-conference/wcmrp-2026/wcmrp.jpg";
 import proceeding from "../assets/file-svg/conference-brochure.svg";
 import report from "../assets/file-svg/report.svg";
+import SEO from "../SEO";
 
 const EDITIONS = [
   {
@@ -180,35 +181,43 @@ const History = () => {
   const [activeYear, setActiveYear] = useState(EDITIONS[0].year);
   const current = EDITIONS.find((e) => e.year === activeYear);
   return (
-    <div className="history">
-      <div className="speaker_head faq_img">
-        <div>
-          <span>
-            <Link to="/">Home</Link> » History
-          </span>
-          <h1>
-            Past Conference<span> History</span>
-          </h1>
-          <p>
-            A look back at previous WCMRP conferences and their memorable
-            highlights.
-          </p>
+    <>
+      <SEO
+        title="History | WCMRP"
+        description="Explore the history of WCMRP conferences, including past editions, dates, venues, and available resources such as proceedings and reports."
+        keywords="WCMRP history, past conferences, conference editions, WCMRP proceedings, WCMRP reports"
+        path="/History"
+      />
+      <div className="history">
+        <div className="speaker_head faq_img">
+          <div>
+            <span>
+              <Link to="/">Home</Link> » History
+            </span>
+            <h1>
+              Past Conference<span> History</span>
+            </h1>
+            <p>
+              A look back at previous WCMRP conferences and their memorable
+              highlights.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <section className="ch">
-        <div className="ch-container">
-          <header className="ch-header">
-            <div>
-              <h1>Conference History</h1>
-              <p>Past editions of WCMRP. Select a year to see its details.</p>
-            </div>
-            <YearTabs activeYear={activeYear} onSelect={setActiveYear} />
-          </header>
-          <EditionCard data={current} />
-        </div>
-      </section>
-    </div>
+        <section className="ch">
+          <div className="ch-container">
+            <header className="ch-header">
+              <div>
+                <h1>Conference History</h1>
+                <p>Past editions of WCMRP. Select a year to see its details.</p>
+              </div>
+              <YearTabs activeYear={activeYear} onSelect={setActiveYear} />
+            </header>
+            <EditionCard data={current} />
+          </div>
+        </section>
+      </div>
+    </>
   );
 };
 

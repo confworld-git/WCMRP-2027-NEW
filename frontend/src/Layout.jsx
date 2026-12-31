@@ -3,14 +3,19 @@ import Navbar from "../src/Home/Navbar/Navbar";
 import Footer from "../src/Home/Footer/Footer";
 import SEO from "./SEO";
 import { conferenceEventSchema, SITE_URL } from "./seoSchemas";
-import registrationFees from "./RegistrationFee/Registrationfees.json";
+import registrationFeeGroups from "./RegistrationFee/Registration_fees_new.json";
 import "./public-responsive.css";
 import { SiWhatsapp } from "react-icons/si";
 
-const registrationPrices = [
-  ...registrationFees.physical.rows.flatMap(({ fees }) => fees),
-  ...registrationFees.virtual.rows.flatMap(({ fees }) => fees),
-];
+const registrationPrices = registrationFeeGroups
+  .flatMap(({ fees }) =>
+    fees.flatMap(({ physical = {}, virtual = {} }) => [
+      ...Object.values(physical),
+      ...Object.values(virtual),
+    ]),
+  )
+  .filter((price) => typeof price === "number" && Number.isFinite(price));
+const registrationCurrency = registrationFeeGroups[0].currency;
 
 const registrationEventSchema = {
   ...conferenceEventSchema,
@@ -18,7 +23,7 @@ const registrationEventSchema = {
   offers: {
     "@type": "AggregateOffer",
     url: `${SITE_URL}/Registration-Fee`,
-    priceCurrency: registrationFees.currency,
+    priceCurrency: registrationCurrency,
     lowPrice: Math.min(...registrationPrices),
     highPrice: Math.max(...registrationPrices),
     offerCount: registrationPrices.length,
