@@ -1,0 +1,54 @@
+[
+  {
+    "id": "presenter",
+    "title": "Presenter",
+    "description": "Oral or poster presentation of your research paper",
+    "currency": "USD",
+    "fees": [
+      {
+        "id": "academician",
+        "category": "Academicians / Delegates / Research Scholars (Presentation Only)",
+        "note": "",
+        "physical": { "earlyBird": 475, "standard": 500, "onSpot": 600, "Presentation + Scopus Publication": 999 },
+        "virtual": { "standard": 150, "Presentation + Scopus Publication": 999 }
+      },
+      {
+        "id": "student",
+        "category": "Student (Presentation Only)",
+        "note": "",
+        "physical": { "earlyBird": 450, "standard": 475, "onSpot": 575, "Presentation + Scopus Publication": 999 },
+        "virtual": { "standard": 125, "Presentation + Scopus Publication": 999 }
+      }
+    ]
+  },
+  {
+    "id": "listener",
+    "title": "Listener",
+    "description": "Come to hear speakers, no paper presentation required",
+    "currency": "USD",
+    "fees": [
+      {
+        "id": "listener",
+        "category": "Listener / Non-Presenter",
+        "note": "",
+        "physical": { "earlyBird": 250, "standard": 250, "onSpot": 350 },
+        "virtual": { "standard": 100 }
+      }
+    ]
+  },
+  {
+    "id": "plenary",
+    "title": "Plenary Speaker",
+    "description": "Invited keynote or featured speaker",
+    "currency": "USD",
+    "fees": [
+      {
+        "id": "plenary",
+        "category": "Plenary Speaker",
+        "note": "",
+        "physical": { "earlyBird": 399, "standard": 399, "onSpot": 399 },
+        "virtual": { "standard": 299 }
+      }
+    ]
+  }
+]

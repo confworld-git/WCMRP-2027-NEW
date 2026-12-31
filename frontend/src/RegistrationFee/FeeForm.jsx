@@ -13,11 +13,19 @@ import {
   UsersRound,
   Headphones,
   Mic,
+  BadgeQuestionMark,
 } from "lucide-react";
+
+import Fees from "./Registration_fees_new.json";
 
 const MEMBERSHIP_FEE_CENTS = 2000;
 const MEMBERSHIP_DISCOUNT_RATE = 0.05;
 const CONVENIENCE_FEE_RATE = 0.06;
+const FEE_COLUMN_LABELS = {
+  earlyBird: "Early Bird (USD)",
+  standard: "Standard (USD)",
+  onSpot: "On Spot (USD)",
+};
 const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: data.currency,
@@ -127,61 +135,74 @@ function FeeTable({
   title,
   columns,
   rows,
-  presentationType,
+  attendanceMode,
   selectedFee,
   setFee,
-  setPresentationType,
 }) {
   return (
     <section className="fee-section">
       <h2>{title}</h2>
-      <div className="fee-table-wrap">
-        <table className="fee-table">
-          <thead>
-            <tr>
-              <th scope="col">Categories</th>
-              {columns.map((col) => (
-                <th scope="col" key={col}>
-                  {col}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.category}>
-                <th scope="row">{row.category}</th>
-                {row.fees.map((fee, i) => (
-                  <td key={i}>
-                    <label className="fee-option">
-                      <input
-                        type="radio"
-                        name="registration_fee"
-                        value={`${row.category}|${columns[i]}|${fee}`}
-                        checked={
-                          selectedFee?.presentationType === presentationType &&
-                          selectedFee.category === row.category &&
-                          selectedFee.column === columns[i]
-                        }
-                        onChange={() => {
-                          setFee({
-                            id: i,
-                            category: row.category,
-                            column: columns[i],
-                            amount: fee,
-                            presentationType,
-                          });
-                          setPresentationType(presentationType);
-                        }}
-                      />
-                      <span>${fee}</span>
-                    </label>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="fee-rate-groups">
+        {rows.map((row) => (
+          <section className="fee-rate-group" key={row.id}>
+            <h3>{row.category}</h3>
+            {row.note && <p>{row.note}</p>}
+            <div className="fee-rate-cards">
+              {row.fees.map((amount, index) => {
+                const column = columns[index];
+                const isSelected =
+                  selectedFee?.presentationType === attendanceMode &&
+                  selectedFee.category === row.category &&
+                  selectedFee.column === column;
+
+                return (
+                  <label
+                    className={`fee-rate-card${isSelected ? " is-selected" : ""}`}
+                    key={column}
+                  >
+                    <input
+                      type="radio"
+                      name="registration_fee"
+                      value={`${row.category}|${column}|${amount}`}
+                      checked={isSelected}
+                      onChange={() =>
+                        setFee({
+                          id: row.id,
+                          category: row.category,
+                          column,
+                          amount,
+                          presentationType: attendanceMode,
+                        })
+                      }
+                    />
+                    <span className="fee-rate-card__period">
+                      {FEE_COLUMN_LABELS[column] ?? column}
+                    </span>
+                    <strong>${amount}</strong>
+                    {column === "Presentation + Scopus Publication" && (
+                      <span className="fee-rate-card__note">
+                        Same price for every category
+                      </span>
+                    )}
+                    {column === "earlyBird" && (
+                      <span className="fee-rate-card__note">
+                        Until 24 May 2027
+                      </span>
+                    )}
+                    {column === "standard" && (
+                      <span className="fee-rate-card__note">
+                        After the early-bird deadline
+                      </span>
+                    )}
+                    {column === "onSpot" && (
+                      <span className="fee-rate-card__note">At the venue</span>
+                    )}
+                  </label>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
     </section>
   );
@@ -190,9 +211,13 @@ function FeeTable({
 const FeeForm = () => {
   const navigate = useNavigate();
   const formRef = useRef(null);
+  const stepperRef = useRef(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [fee, setFee] = useState(null);
-  const [presentationType, setPresentationType] = useState("");
+  const [selectedRole, setSelectedRole] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [attendanceMode, setAttendanceMode] = useState("Physical");
+  const [presentationFormat, setPresentationFormat] = useState("Oral");
   const [selectedJournalId, setSelectedJournalId] = useState(null);
   const [selectedAddonIds, setSelectedAddonIds] = useState([]);
   const [discount, setDiscount] = useState(false);
@@ -204,6 +229,44 @@ const FeeForm = () => {
   const selectedAddons = addons.filter((item) =>
     selectedAddonIds.includes(item.id),
   );
+  const roleFees = Fees.find((role) => role.title === selectedRole);
+  const categoryFees =
+    roleFees?.fees.filter((item) => item.id !== "presentation-scopus") ?? [];
+  const selectedCategoryFee = categoryFees.find(
+    (item) => item.category === selectedCategory,
+  );
+  const publicationFee =
+    attendanceMode === "Physical"
+      ? selectedCategoryFee?.physical["Presentation + Scopus Publication"]
+      : selectedCategoryFee?.virtual["Presentation + Scopus Publication"];
+  const hasPublicationFee = typeof publicationFee === "number";
+  const feeColumns = [
+    ...(attendanceMode === "Physical"
+      ? ["earlyBird", "standard", "onSpot"]
+      : ["standard"]),
+    ...(hasPublicationFee ? ["Presentation + Scopus Publication"] : []),
+  ];
+  const feeRows = selectedCategoryFee
+    ? [
+        {
+          id: selectedCategoryFee.id,
+          category: selectedCategoryFee.category,
+          note: selectedCategoryFee.note,
+          fees:
+            attendanceMode === "Physical"
+              ? [
+                  selectedCategoryFee.physical.earlyBird,
+                  selectedCategoryFee.physical.standard,
+                  selectedCategoryFee.physical.onSpot,
+                  ...(hasPublicationFee ? [publicationFee] : []),
+                ]
+              : [
+                  selectedCategoryFee.virtual.standard,
+                  ...(hasPublicationFee ? [publicationFee] : []),
+                ],
+        },
+      ]
+    : [];
   const registrationFeeCents = Math.round((fee?.amount ?? 0) * 100);
   const journalSupportCents = Math.round(
     (selectedJournal?.offerPrice ?? 0) * 100,
@@ -230,17 +293,20 @@ const FeeForm = () => {
     "Payment",
   ];
 
-  const scrollFormToTop = () => {
+  const scrollToStepper = () => {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const form = formRef.current;
-        if (!form) return;
+        const stepper = stepperRef.current;
+        if (!stepper) return;
 
         const stickyHeader = document.querySelector(".navbar");
         const headerOffset = stickyHeader?.getBoundingClientRect().height ?? 0;
 
         const top =
-          window.scrollY + form.getBoundingClientRect().top - headerOffset - 16;
+          window.scrollY +
+          stepper.getBoundingClientRect().top -
+          headerOffset -
+          16;
 
         window.scrollTo({
           top: Math.max(0, top),
@@ -258,11 +324,6 @@ const FeeForm = () => {
       return;
     }
 
-    if (currentStep === 2 && !fee) {
-      toast.error("Please select a registration fee.");
-      return;
-    }
-
     const invalidControl = Array.from(
       activePanel.querySelectorAll("[required]"),
     ).find((control) => !control.checkValidity());
@@ -271,8 +332,13 @@ const FeeForm = () => {
       return;
     }
 
+    if (currentStep === 2 && !fee) {
+      toast.error("Please select a registration fee.");
+      return;
+    }
+
     setCurrentStep((step) => Math.min(step + 1, steps.length));
-    scrollFormToTop();
+    scrollToStepper();
   };
 
   const handleCheckout = async (event) => {
@@ -304,7 +370,10 @@ const FeeForm = () => {
     const selection = {
       presentationType: fee.presentationType,
       feeCategory: fee.category,
-      feePeriod: fee.column === "Standard (USD)" ? "Final (USD)" : fee.column,
+      feePeriod:
+        fee.column === "standard"
+          ? "Final (USD)"
+          : (FEE_COLUMN_LABELS[fee.column] ?? fee.column),
       journalId: selectedJournalId,
       addonIds: selectedAddonIds,
       membership: discount,
@@ -401,7 +470,7 @@ const FeeForm = () => {
                 item_id: `${fee.presentationType}_${fee.category}`,
                 item_name: `Registration - ${fee.category}`,
                 item_category: "Registration",
-                item_variant: `${fee.presentationType} / ${fee.column}`,
+                item_variant: `${fee.presentationType} / ${FEE_COLUMN_LABELS[fee.column] ?? fee.column}`,
                 price: registrationFeeCents / 100,
                 discount: membershipDiscountCents / 100,
                 quantity: 1,
@@ -464,7 +533,7 @@ const FeeForm = () => {
                   registration,
                   selection: {
                     ...selection,
-                    feePeriod: fee.column,
+                    feePeriod: FEE_COLUMN_LABELS[fee.column] ?? fee.column,
                     journal: selectedJournal?.journal ?? null,
                     addons: selectedAddons.map(
                       (addon) => `${addon.title} - ${addon.description}`,
@@ -475,7 +544,10 @@ const FeeForm = () => {
             });
             form.reset();
             setFee(null);
-            setPresentationType("");
+            setSelectedRole("");
+            setSelectedCategory("");
+            setAttendanceMode("Physical");
+            setPresentationFormat("Oral");
             setSelectedJournalId(null);
             setSelectedAddonIds([]);
             setDiscount(false);
@@ -553,14 +625,11 @@ const FeeForm = () => {
 
   return (
     <div className="registration_fees_Form">
-      {/* <header className="registration-intro">
-        <h1>Reserve your place</h1>
-        <p>
-          Complete your conference registration in five simple steps. Your
-          selections and total stay up to date as you go.
-        </p>
-      </header> */}
-      <nav className="registration-stepper" aria-label="Registration steps">
+      <nav
+        ref={stepperRef}
+        className="registration-stepper"
+        aria-label="Registration steps"
+      >
         {steps.map((label, index) => {
           const stepNumber = index + 1;
           const isComplete = stepNumber < currentStep;
@@ -585,7 +654,8 @@ const FeeForm = () => {
         })}
       </nav>
       <section
-        className="conference_registration_form has-summary"
+        className={`conference_registration_form${currentStep !== 1 ? " has-summary" : ""}`}
+        data-current-step={currentStep}
         data-aos="fade-up"
         data-aos-anchor-placement="top-bottom"
       >
@@ -637,6 +707,18 @@ const FeeForm = () => {
                           type="radio"
                           name="participant_category"
                           value={role.value}
+                          checked={selectedRole === role.value}
+                          onChange={() => {
+                            setSelectedRole(role.value);
+                            setSelectedCategory(
+                              Fees.find(
+                                (feeRole) => feeRole.title === role.value,
+                              )?.fees.find(
+                                (item) => item.id !== "presentation-scopus",
+                              )?.category ?? "",
+                            );
+                            setFee(null);
+                          }}
                           required={currentStep === 1 && index === 0}
                         />
                         <span
@@ -660,7 +742,7 @@ const FeeForm = () => {
                   })}
                 </div>
                 <p className="note_card">
-                  <UsersRound size={28}/>
+                  <UsersRound size={26} />
                   <span>
                     Contact our Academic Partnership Team for discount
                     structures and enhanced institutional benefits.
@@ -675,29 +757,138 @@ const FeeForm = () => {
             data-step="2"
             hidden={currentStep !== 2}
           >
-            <h2 className="registration-step-panel__title">Select price</h2>
-            {presentationType ? (
+            <h2 className="registration-step-panel__title">
+              Select Your Registration Fee
+            </h2>
+            <fieldset className="conf-form__fieldset attendance-mode-fieldset">
+              <legend className="conf-form__label">Attendance Mode</legend>
+              <div className="conf-form__choices">
+                {[
+                  { value: "Physical", label: "In person — Kuala Lumpur" },
+                  { value: "Virtual", label: "Virtual" },
+                ].map((mode) => (
+                  <label className="conf-form__choice" key={mode.value}>
+                    <input
+                      type="radio"
+                      name="presentation_Type"
+                      value={mode.value}
+                      checked={attendanceMode === mode.value}
+                      onChange={() => {
+                        setAttendanceMode(mode.value);
+                        setFee(null);
+                      }}
+                      required={currentStep === 2}
+                    />
+                    <span>{mode.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {selectedRole === "Presenter" ? (
+              <>
+                <fieldset className="conf-form__fieldset presentation-format-fieldset">
+                  <legend className="conf-form__label">
+                    Presentation Format
+                  </legend>
+                  <div className="conf-form__choices">
+                    {[
+                      { value: "Oral", label: "Oral / Live" },
+                      { value: "Poster", label: "Poster" },
+                    ].map((mode) => (
+                      <label className="conf-form__choice" key={mode.value}>
+                        <input
+                          type="radio"
+                          name="presentation_Category"
+                          value={mode.value.toLowerCase()}
+                          checked={presentationFormat === mode.value}
+                          onChange={() => setPresentationFormat(mode.value)}
+                          required={currentStep === 2}
+                        />
+                        <span>{mode.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="conf-form__fieldset category-fieldset">
+                  <legend className="conf-form__label">Category</legend>
+                  <div className="conf-form__choices fee-category-choices">
+                    {categoryFees.map((item) => (
+                      <label className="conf-form__choice" key={item.id}>
+                        <input
+                          type="radio"
+                          name="fee_category"
+                          value={item.category}
+                          checked={selectedCategory === item.category}
+                          onChange={() => {
+                            setSelectedCategory(item.category);
+                            setFee(null);
+                          }}
+                          required={currentStep === 2}
+                          disabled={!roleFees}
+                        />
+                        <span>{item.category}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </>
+            ) : (
+              selectedRole && (
+                <input
+                  type="hidden"
+                  name="presentation_Category"
+                  value={presentationFormat.toLowerCase()}
+                />
+              )
+            )}
+            {selectedRole && attendanceMode && selectedCategory ? (
               <section className="registration_fee_table">
                 <FeeTable
-                  {...(presentationType === "Physical"
-                    ? data.physical
-                    : data.virtual)}
-                  presentationType={presentationType}
+                  title="Registration rate"
+                  columns={feeColumns}
+                  rows={feeRows}
+                  attendanceMode={attendanceMode}
                   selectedFee={fee}
                   setFee={setFee}
-                  setPresentationType={setPresentationType}
                 />
               </section>
             ) : (
               <p className="registration-step-panel__hint">
-                Go back to “Your role” and select a presentation type to view
-                the available prices.
+                Choose an attendance mode and category to view registration
+                prices.
               </p>
             )}
-            <span className="warning">
-              *Indicates - UG/PG students only (You have to submit a soft copy
-              of your university/college identity card as a proof)
-            </span>
+            {selectedRole === "Presenter" && (
+              <>
+                <span className="note_card">
+                  <BadgeQuestionMark size={26} />
+                  Have a quartile preference? Choose from our Q1–Q4 journal
+                  support options next.
+                </span>
+                <span className="warning">
+                  *Indicates - UG/PG students only (You have to submit a soft
+                  copy of your university/college identity card as a proof)
+                </span>
+                <span className="warning">
+                  *If the same author wishes to present multiple papers, an
+                  additional fee of USD 150 will apply for each additional oral
+                  or poster presentation.
+                </span>
+              </>
+            )}
+            {selectedRole === "Plenary Speaker" && (
+              <span className="warning">
+                *If the same author wishes to present multiple papers, an
+                additional fee of USD 150 will apply for each additional oral or
+                poster presentation.
+              </span>
+            )}
+            {selectedRole === "Listener" && (
+              <span className="warning">
+                Listener registration rates are applicable in USD for all
+                countries, with no GST. A 5.8% bank convenience charge applies.
+              </span>
+            )}
           </section>
 
           <section
@@ -706,7 +897,10 @@ const FeeForm = () => {
             hidden={currentStep !== 3}
           >
             <h2 className="registration-step-panel__title">Add-ons</h2>
-            <h3 className="registration-step-panel__subtitle">
+            <h3
+              className="registration-step-panel__subtitle"
+              id="publication-support-heading"
+            >
               Research Publication Support
             </h3>
             <p className="fee_ptag">
@@ -714,98 +908,104 @@ const FeeForm = () => {
               publication in Q1, Q2, Q3, Q4 Scopus indexed journals.
             </p>
 
-            <section className="offer-grid">
+            <div
+              className="offer-list"
+              role="radiogroup"
+              aria-labelledby="publication-support-heading"
+            >
+              <label
+                className={`offer-list__option${!selectedJournalId ? " is-selected" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="journal_support"
+                  value=""
+                  checked={!selectedJournalId}
+                  onChange={() => setSelectedJournalId(null)}
+                />
+                <span className="offer-list__spacer" aria-hidden="true" />
+                <span className="offer-list__details">
+                  <strong>No publication support</strong>
+                  <small>Continue without journal support</small>
+                </span>
+                <span className="offer-list__price">Optional</span>
+              </label>
               {publicationSupport.map((offer) => {
                 const isSelected = selectedJournalId === offer.id;
 
                 return (
-                  <article
-                    className={`offer-card${isSelected ? " is-selected" : ""}`}
+                  <label
+                    className={`offer-list__option${isSelected ? " is-selected" : ""}`}
                     key={offer.id}
                   >
-                    <div className="offer-card__topline">
-                      <span className="offer-card__icon" aria-hidden="true">
-                        <BookOpenText size={19} strokeWidth={1.8} />
-                      </span>
-                      <span className="offer-badge">{offer.badge}</span>
-                    </div>
-                    <h3>{offer.journal}</h3>
-                    <div className="offer-card__pricing">
-                      <p className="offer-price">
-                        ${offer.offerPrice.toLocaleString()}
-                        <span>USD</span>
-                      </p>
-                      <p className="offer-regular">
-                        Regular <s>${offer.regularPrice.toLocaleString()}</s>
-                      </p>
-                    </div>
-                    <p className="offer-save">
-                      <span>You save</span>
-                      <strong>${offer.save.toLocaleString()}</strong>
-                    </p>
-                    <button
-                      type="button"
-                      className={isSelected ? "added" : ""}
-                      aria-pressed={isSelected}
-                      onClick={() =>
-                        setSelectedJournalId((currentId) =>
-                          currentId === offer.id ? null : offer.id,
-                        )
-                      }
-                    >
-                      {isSelected
-                        ? "Added to registration"
-                        : "Add journal support"}
-                    </button>
-                  </article>
+                    <input
+                      type="radio"
+                      name="journal_support"
+                      value={offer.id}
+                      checked={isSelected}
+                      onChange={() => setSelectedJournalId(offer.id)}
+                    />
+                    <span className="offer-list__icon" aria-hidden="true">
+                      <BookOpenText size={19} strokeWidth={1.8} />
+                    </span>
+                    <span className="offer-list__details">
+                      <strong>{offer.journal}</strong>
+                      <small>
+                        {offer.badge} · Regular $
+                        {offer.regularPrice.toLocaleString()} · Save $
+                        {offer.save.toLocaleString()}
+                      </small>
+                    </span>
+                    <span className="offer-list__price">
+                      ${offer.offerPrice.toLocaleString()}
+                      <small>USD</small>
+                    </span>
+                  </label>
                 );
               })}
-            </section>
+            </div>
             <View />
             <h3 className="registration-step-panel__subtitle">
               Additional services
             </h3>
-            <section className="service-grid">
+            <div className="service-list">
               {addons.map((item) => {
                 const isSelected = selectedAddonIds.includes(item.id);
                 const ServiceIcon = addonIcons[item.id];
 
                 return (
-                  <article
-                    className={`service-card${isSelected ? " is-selected" : ""}`}
+                  <label
+                    className={`service-list__option${isSelected ? " is-selected" : ""}`}
                     key={item.id}
                   >
-                    <div className="service-card__heading">
-                      <span className="service-card__icon" aria-hidden="true">
-                        <ServiceIcon size={20} strokeWidth={1.8} />
-                      </span>
-                      <div>
-                        <h3>{item.title}</h3>
-                        <p className="service-desc">{item.description}</p>
-                      </div>
-                    </div>
-                    <p className="service-price">
-                      ${item.price}
-                      <span>{item.currency}</span>
-                    </p>
-                    <button
-                      type="button"
-                      className={isSelected ? "added" : ""}
-                      aria-pressed={isSelected}
-                      onClick={() =>
+                    <input
+                      type="checkbox"
+                      name="additional_services"
+                      value={item.id}
+                      checked={isSelected}
+                      onChange={() =>
                         setSelectedAddonIds((currentIds) =>
                           isSelected
                             ? currentIds.filter((id) => id !== item.id)
                             : [...currentIds, item.id],
                         )
                       }
-                    >
-                      {isSelected ? "Added to registration" : "Add service"}
-                    </button>
-                  </article>
+                    />
+                    <span className="service-list__icon" aria-hidden="true">
+                      <ServiceIcon size={20} strokeWidth={1.8} />
+                    </span>
+                    <span className="service-list__details">
+                      <strong>{item.title}</strong>
+                      <small>{item.description}</small>
+                    </span>
+                    <span className="service-list__price">
+                      ${item.price}
+                      <small>{item.currency}</small>
+                    </span>
+                  </label>
                 );
               })}
-            </section>
+            </div>
           </section>
 
           <section
@@ -993,7 +1193,7 @@ const FeeForm = () => {
               type="button"
               onClick={() => {
                 setCurrentStep((step) => Math.max(step - 1, 1));
-                scrollFormToTop();
+                scrollToStepper();
               }}
               disabled={currentStep === 1 || isCheckingOut}
             >
@@ -1013,6 +1213,7 @@ const FeeForm = () => {
         <aside
           className="registration-summary"
           aria-label="Registration price breakdown"
+          hidden={currentStep === 1}
         >
           <div className="registration-summary__header">
             <span>YOUR REGISTRATION</span>
