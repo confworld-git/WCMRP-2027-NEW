@@ -180,7 +180,7 @@ function Layout() {
             <a href="/Registration-Fee">Register Now</a>
           </div>
           <a
-            href="https://www.whatsapp.com/channel/0029VbCQG5z4inos7Mt6r61W"
+            href="https://wa.me/+918072381719"
             target="_blank"
             className="whatsapp-button"
           >
