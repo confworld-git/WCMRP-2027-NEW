@@ -8,11 +8,11 @@ import { useNavigate } from "react-router-dom";
 import {
   BookOpenText,
   FileText,
-  GraduationCap,
   MapPin,
-  Microscope,
   Presentation,
   UsersRound,
+  Headphones,
+  Mic,
 } from "lucide-react";
 
 const MEMBERSHIP_FEE_CENTS = 2000;
@@ -222,31 +222,33 @@ const FeeForm = () => {
     combinedSubtotalCents - membershipDiscountCents + membershipFeeCents;
   const convenienceCents = Math.round(subtotalCents * CONVENIENCE_FEE_RATE);
   const totalCents = subtotalCents + convenienceCents;
-  const steps = ["Your role", "Select price", "Add-ons", "Your details", "Payment"];
+  const steps = [
+    "Your role",
+    "Select price",
+    "Add-ons",
+    "Your details",
+    "Payment",
+  ];
 
-const scrollFormToTop = () => {
-  requestAnimationFrame(() => {
+  const scrollFormToTop = () => {
     requestAnimationFrame(() => {
-      const form = formRef.current;
-      if (!form) return;
+      requestAnimationFrame(() => {
+        const form = formRef.current;
+        if (!form) return;
 
-      const stickyHeader = document.querySelector(".navbar");
-      const headerOffset =
-        stickyHeader?.getBoundingClientRect().height ?? 0;
+        const stickyHeader = document.querySelector(".navbar");
+        const headerOffset = stickyHeader?.getBoundingClientRect().height ?? 0;
 
-      const top =
-        window.scrollY +
-        form.getBoundingClientRect().top -
-        headerOffset -
-        16;
+        const top =
+          window.scrollY + form.getBoundingClientRect().top - headerOffset - 16;
 
-      window.scrollTo({
-        top: Math.max(0, top),
-        behavior: "smooth",
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: "smooth",
+        });
       });
     });
-  });
-};
+  };
 
   const goToNextStep = () => {
     const activePanel = formRef.current?.querySelector(
@@ -558,6 +560,30 @@ const scrollFormToTop = () => {
           selections and total stay up to date as you go.
         </p>
       </header> */}
+      <nav className="registration-stepper" aria-label="Registration steps">
+        {steps.map((label, index) => {
+          const stepNumber = index + 1;
+          const isComplete = stepNumber < currentStep;
+
+          return (
+            <button
+              className={`registration-stepper__step${stepNumber === currentStep ? " is-active" : ""}${isComplete ? " is-complete" : ""}`}
+              key={label}
+              type="button"
+              aria-current={stepNumber === currentStep ? "step" : undefined}
+              onClick={() => {
+                if (stepNumber < currentStep) {
+                  setCurrentStep(stepNumber);
+                }
+              }}
+              disabled={stepNumber >= currentStep}
+            >
+              <span className="registration-stepper__number">{stepNumber}</span>
+              <span className="registration-stepper__label">{label}</span>
+            </button>
+          );
+        })}
+      </nav>
       <section
         className="conference_registration_form has-summary"
         data-aos="fade-up"
@@ -569,67 +595,38 @@ const scrollFormToTop = () => {
           className="conf-form"
           onSubmit={handleCheckout}
         >
-          <nav className="registration-stepper" aria-label="Registration steps">
-            {steps.map((label, index) => {
-              const stepNumber = index + 1;
-              const isComplete = stepNumber < currentStep;
-
-              return (
-                <button
-                  className={`registration-stepper__step${stepNumber === currentStep ? " is-active" : ""}${isComplete ? " is-complete" : ""}`}
-                  key={label}
-                  type="button"
-                  aria-current={stepNumber === currentStep ? "step" : undefined}
-                  onClick={() => {
-                    if (stepNumber < currentStep) {
-                      setCurrentStep(stepNumber);
-                    }
-                  }}
-                  disabled={stepNumber >= currentStep}
-                >
-                  <span className="registration-stepper__number">
-                    {stepNumber}
-                  </span>
-                  <span className="registration-stepper__label">{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
           <section
             className="registration-step-panel"
             data-step="1"
             hidden={currentStep !== 1}
           >
             <h2 className="registration-step-panel__title">
-              Choose your participant profile
+              Which role are you signing up under?
             </h2>
+            <p className="registration-step-panel__description">
+              Pick your role for a personalised experience.
+            </p>
             <div className="conf-form__grid">
               <fieldset className="participant-roles">
-                <legend className="participant-roles__legend">
-                  Participant Category
-                </legend>
                 <div className="participant-roles__grid">
                   {[
                     {
-                      value: "Academicians",
-                      icon: BookOpenText,
-                      description: "Faculty and academic professionals",
-                    },
-                    {
-                      value: "Delegates",
+                      value: "Presenter",
                       icon: UsersRound,
-                      description: "Industry professionals and attendees",
+                      description:
+                        "Oral or poster presentation of your research paper",
                     },
                     {
-                      value: "Research scholars",
-                      icon: Microscope,
-                      description: "Researchers and PhD candidates",
+                      value: "Listener",
+                      icon: Headphones,
+                      description:
+                        "Attend the talks without presenting a paper.",
                     },
                     {
-                      value: "Student",
-                      icon: GraduationCap,
-                      description: "Undergraduate and postgraduate students",
+                      value: "Plenary Speaker",
+                      icon: Mic,
+                      description:
+                        "Invited to deliver a keynote or special session",
                     },
                   ].map((role, index) => {
                     const RoleIcon = role.icon;
@@ -650,6 +647,7 @@ const scrollFormToTop = () => {
                         </span>
                         <span className="participant-role__copy">
                           <strong>{role.value}</strong>
+                          <small>{role.description}</small>
                         </span>
                         <span
                           className="participant-role__check"
@@ -661,63 +659,13 @@ const scrollFormToTop = () => {
                     );
                   })}
                 </div>
-              </fieldset>
-
-              <fieldset className="conf-form__group conf-form__fieldset role-choice-fieldset">
-                <legend className="conf-form__label">
-                  Presentation format
-                </legend>
-                <div className="conf-form__choices">
-                  <label className="conf-form__choice">
-                    <input
-                      type="radio"
-                      name="presentation_Category"
-                      value="oral"
-                      required={currentStep === 1}
-                    />
-                    <span>
-                      <strong>Oral</strong>
-                    </span>
-                  </label>
-                  <label className="conf-form__choice">
-                    <input
-                      type="radio"
-                      name="presentation_Category"
-                      value="poster"
-                    />
-                    <span>
-                      <strong>Poster</strong>
-                    </span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <fieldset className="conf-form__group conf-form__fieldset role-choice-fieldset">
-                <legend className="conf-form__label">Attendance type</legend>
-                <div className="conf-form__choices">
-                  {["Virtual", "Physical"].map((type) => (
-                    <label className="conf-form__choice" key={type}>
-                      <input
-                        type="radio"
-                        name="presentation_Type"
-                        value={type}
-                        required={currentStep === 1}
-                        checked={presentationType === type}
-                        onChange={() => {
-                          setPresentationType(type);
-                          setFee((currentFee) =>
-                            currentFee?.presentationType === type
-                              ? currentFee
-                              : null,
-                          );
-                        }}
-                      />
-                      <span>
-                        <strong>{type}</strong>
-                      </span>
-                    </label>
-                  ))}
-                </div>
+                <p className="note_card">
+                  <UsersRound size={28}/>
+                  <span>
+                    Contact our Academic Partnership Team for discount
+                    structures and enhanced institutional benefits.
+                  </span>
+                </p>
               </fieldset>
             </div>
           </section>
@@ -765,7 +713,7 @@ const scrollFormToTop = () => {
               Increase the impact of your research with structured support for
               publication in Q1, Q2, Q3, Q4 Scopus indexed journals.
             </p>
-            
+
             <section className="offer-grid">
               {publicationSupport.map((offer) => {
                 const isSelected = selectedJournalId === offer.id;
@@ -805,7 +753,9 @@ const scrollFormToTop = () => {
                         )
                       }
                     >
-                      {isSelected ? "Added to registration" : "Add journal support"}
+                      {isSelected
+                        ? "Added to registration"
+                        : "Add journal support"}
                     </button>
                   </article>
                 );
@@ -865,153 +815,153 @@ const scrollFormToTop = () => {
           >
             <h2 className="registration-step-panel__title">Your details</h2>
             <div className="conf-form__grid">
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="title">
-                Title
-              </label>
-              <select
-                className="conf-form__control"
-                id="title"
-                name="Title"
-                defaultValue=""
-                required={currentStep === 4}
-              >
-                <option value="" disabled>
-                  Select Title
-                </option>
-                <option>Mr</option>
-                <option>Ms</option>
-                <option>Mrs</option>
-                <option>Dr</option>
-                <option>Prof</option>
-              </select>
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="title">
+                  Title
+                </label>
+                <select
+                  className="conf-form__control"
+                  id="title"
+                  name="Title"
+                  defaultValue=""
+                  required={currentStep === 4}
+                >
+                  <option value="" disabled>
+                    Select Title
+                  </option>
+                  <option>Mr</option>
+                  <option>Ms</option>
+                  <option>Mrs</option>
+                  <option>Dr</option>
+                  <option>Prof</option>
+                </select>
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="first_name">
-                First Name
-              </label>
-              <input
-                className="conf-form__control"
-                id="first_name"
-                type="text"
-                name="first_name"
-                placeholder="First Name"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="first_name">
+                  First Name
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="first_name"
+                  type="text"
+                  name="first_name"
+                  placeholder="First Name"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="last_name">
-                Last Name
-              </label>
-              <input
-                className="conf-form__control"
-                id="last_name"
-                type="text"
-                name="last_name"
-                placeholder="Last Name"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="last_name">
+                  Last Name
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="last_name"
+                  type="text"
+                  name="last_name"
+                  placeholder="Last Name"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="certificate_name">
-                Certificate Name
-              </label>
-              <input
-                className="conf-form__control"
-                id="certificate_name"
-                type="text"
-                name="certificate_name"
-                placeholder="Certificate Name"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="certificate_name">
+                  Certificate Name
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="certificate_name"
+                  type="text"
+                  name="certificate_name"
+                  placeholder="Certificate Name"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="dateofbirth">
-                Date of Birth
-              </label>
-              <input
-                className="conf-form__control"
-                id="dateofbirth"
-                type="date"
-                name="DOB"
-                max="2020-01-01"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="dateofbirth">
+                  Date of Birth
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="dateofbirth"
+                  type="date"
+                  name="DOB"
+                  max="2020-01-01"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="nationality">
-                Nationality
-              </label>
-              <input
-                className="conf-form__control"
-                id="nationality"
-                type="text"
-                name="nationality"
-                placeholder="Nationality"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="nationality">
+                  Nationality
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="nationality"
+                  type="text"
+                  name="nationality"
+                  placeholder="Nationality"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="department">
-                Department
-              </label>
-              <input
-                className="conf-form__control"
-                id="department"
-                type="text"
-                name="department"
-                placeholder="Department"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="department">
+                  Department
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="department"
+                  type="text"
+                  name="department"
+                  placeholder="Department"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="institution">
-                Institution
-              </label>
-              <input
-                className="conf-form__control"
-                id="institution"
-                type="text"
-                name="institution"
-                placeholder="Institution"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="institution">
+                  Institution
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="institution"
+                  type="text"
+                  name="institution"
+                  placeholder="Institution"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="number">
-                Mobile Number
-              </label>
-              <input
-                className="conf-form__control"
-                id="number"
-                type="tel"
-                name="number"
-                placeholder="Mobile Number with Country Code"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="number">
+                  Mobile Number
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="number"
+                  type="tel"
+                  name="number"
+                  placeholder="Mobile Number with Country Code"
+                  required={currentStep === 4}
+                />
+              </div>
 
-            <div className="conf-form__group">
-              <label className="conf-form__label" htmlFor="email">
-                E-mail
-              </label>
-              <input
-                className="conf-form__control"
-                id="email"
-                type="email"
-                name="email"
-                placeholder="E-mail"
-                required={currentStep === 4}
-              />
-            </div>
+              <div className="conf-form__group">
+                <label className="conf-form__label" htmlFor="email">
+                  E-mail
+                </label>
+                <input
+                  className="conf-form__control"
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="E-mail"
+                  required={currentStep === 4}
+                />
+              </div>
             </div>
           </section>
 
@@ -1064,110 +1014,110 @@ const scrollFormToTop = () => {
           className="registration-summary"
           aria-label="Registration price breakdown"
         >
-            <div className="registration-summary__header">
-              <span>YOUR REGISTRATION</span>
-              <h2>Price breakdown</h2>
+          <div className="registration-summary__header">
+            <span>YOUR REGISTRATION</span>
+            <h2>Price breakdown</h2>
+          </div>
+          <div className="registration-summary__body">
+            <div className="registration-summary__membership">
+              <div>
+                <h3>Premium Membership</h3>
+                <p>Save 5% on your registration fee</p>
+                <span>$20 membership fee</span>
+              </div>
+              <label className="switch">
+                <input
+                  type="checkbox"
+                  checked={discount}
+                  onChange={(event) => setDiscount(event.target.checked)}
+                  aria-label="Add Premium Membership for $20 and get 5% off"
+                />
+                <span className="slider"></span>
+              </label>
             </div>
-            <div className="registration-summary__body">
-              <div className="registration-summary__membership">
-                <div>
-                  <h3>Premium Membership</h3>
-                  <p>Save 5% on your registration fee</p>
-                  <span>$20 membership fee</span>
-                </div>
-                <label className="switch">
+            <div className="registration-summary__rows">
+              <p className="price-breakdown__row">
+                <span>Registration</span>
+                <strong>
+                  {fee
+                    ? formatCurrency(registrationFeeCents)
+                    : "Select in step 2"}
+                </strong>
+              </p>
+              {selectedJournal && (
+                <p className="price-breakdown__row">
+                  <span>Journal support</span>
+                  <strong>+ {formatCurrency(journalSupportCents)}</strong>
+                </p>
+              )}
+              {selectedAddons.map((item) => (
+                <p className="price-breakdown__row" key={item.id}>
+                  <span>{item.title}</span>
+                  <strong>+ {formatCurrency(item.price * 100)}</strong>
+                </p>
+              ))}
+              <p className="price-breakdown__row">
+                <span>Membership discount</span>
+                <strong>- {formatCurrency(membershipDiscountCents)}</strong>
+              </p>
+              <p className="price-breakdown__row">
+                <span>Membership fee</span>
+                <strong>+ {formatCurrency(membershipFeeCents)}</strong>
+              </p>
+              <p className="price-breakdown__row">
+                <span>Subtotal</span>
+                <strong>{formatCurrency(subtotalCents)}</strong>
+              </p>
+              <p className="price-breakdown__row">
+                <span>Bank charge (6%)</span>
+                <strong>{formatCurrency(convenienceCents)}</strong>
+              </p>
+            </div>
+            <div className="registration-summary__total">
+              <span>{fee ? "Total due" : "Estimated total"}</span>
+              <strong>{formatCurrency(totalCents)}</strong>
+            </div>
+            {!fee && (
+              <p className="registration-summary__note">
+                Choose your registration price in step 2 to complete this
+                estimate.
+              </p>
+            )}
+            {currentStep === 5 && (
+              <>
+                <label className="t-c">
                   <input
                     type="checkbox"
-                    checked={discount}
-                    onChange={(event) => setDiscount(event.target.checked)}
-                    aria-label="Add Premium Membership for $20 and get 5% off"
-                  />
-                  <span className="slider"></span>
-                </label>
-              </div>
-              <div className="registration-summary__rows">
-                <p className="price-breakdown__row">
-                  <span>Registration</span>
-                  <strong>
-                    {fee
-                      ? formatCurrency(registrationFeeCents)
-                      : "Select in step 2"}
-                  </strong>
-                </p>
-                {selectedJournal && (
-                  <p className="price-breakdown__row">
-                    <span>Journal support</span>
-                    <strong>+ {formatCurrency(journalSupportCents)}</strong>
-                  </p>
-                )}
-                {selectedAddons.map((item) => (
-                  <p className="price-breakdown__row" key={item.id}>
-                    <span>{item.title}</span>
-                    <strong>+ {formatCurrency(item.price * 100)}</strong>
-                  </p>
-                ))}
-                <p className="price-breakdown__row">
-                  <span>Membership discount</span>
-                  <strong>- {formatCurrency(membershipDiscountCents)}</strong>
-                </p>
-                <p className="price-breakdown__row">
-                  <span>Membership fee</span>
-                  <strong>+ {formatCurrency(membershipFeeCents)}</strong>
-                </p>
-                <p className="price-breakdown__row">
-                  <span>Subtotal</span>
-                  <strong>{formatCurrency(subtotalCents)}</strong>
-                </p>
-                <p className="price-breakdown__row">
-                  <span>Bank charge (6%)</span>
-                  <strong>{formatCurrency(convenienceCents)}</strong>
-                </p>
-              </div>
-              <div className="registration-summary__total">
-                <span>{fee ? "Total due" : "Estimated total"}</span>
-                <strong>{formatCurrency(totalCents)}</strong>
-              </div>
-              {!fee && (
-                <p className="registration-summary__note">
-                  Choose your registration price in step 2 to complete this
-                  estimate.
-                </p>
-              )}
-              {currentStep === 5 && (
-                <>
-                  <label className="t-c">
-                    <input
-                      type="checkbox"
-                      name="termsAccepted"
-                      value="true"
-                      form="registration-form"
-                      required
-                    />
-                    <span>
-                      I agree to the{" "}
-                      <a
-                        href="/Terms-and-Conditions"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Terms and Conditions
-                      </a>
-                    </span>
-                  </label>
-                  <button
-                    className="registration-summary__checkout"
-                    type="submit"
+                    name="termsAccepted"
+                    value="true"
                     form="registration-form"
-                    disabled={isCheckingOut}
-                  >
-                    {isCheckingOut
-                      ? "Opening checkout..."
-                      : "Continue to payment"}
-                  </button>
-                </>
-              )}
-            </div>
-          </aside>
+                    required
+                  />
+                  <span>
+                    I agree to the{" "}
+                    <a
+                      href="/Terms-and-Conditions"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Terms and Conditions
+                    </a>
+                  </span>
+                </label>
+                <button
+                  className="registration-summary__checkout"
+                  type="submit"
+                  form="registration-form"
+                  disabled={isCheckingOut}
+                >
+                  {isCheckingOut
+                    ? "Opening checkout..."
+                    : "Continue to payment"}
+                </button>
+              </>
+            )}
+          </div>
+        </aside>
       </section>
     </div>
   );

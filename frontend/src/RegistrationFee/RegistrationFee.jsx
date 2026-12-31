@@ -81,7 +81,7 @@ const RegistrationFee = () => {
           <div className="group_discount_large">
             <h1>Large Groups (10+)</h1>
             <p>
-              Contact our Academic Partnership Team for bespoke discount
+              Contact our Academic Partnership Team for discount
               structures and enhanced institutional benefits.
             </p>
           </div>
