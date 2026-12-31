@@ -61,7 +61,7 @@ const generateFireworks = (seed, count) =>
  * Fireworks: line shoots up, then booms. Loops forever.
  * Parent must be position: relative.
  */
-const Fireworks = ({ active, burstKey = 0, count = 18 }) => {
+const Fireworks = ({ active, burstKey = 0, count = 8 }) => {
   const data = useMemo(
     () => (active ? generateFireworks(burstKey, count) : null),
     [active, burstKey, count]

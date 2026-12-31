@@ -14,6 +14,10 @@ import {
   Headphones,
   Mic,
   BadgeQuestionMark,
+  BadgeDollarSign,
+  PackagePlus,
+  UserRound,
+  CreditCard,
 } from "lucide-react";
 
 import Fees from "./Registration_fees_new.json";
@@ -274,11 +278,11 @@ const FeeForm = () => {
     fee || selectedJournal || selectedAddons.length || discount,
   );
   const steps = [
-    "Your role",
-    "Select price",
-    "Add-ons",
-    "Your details",
-    "Payment",
+    { label: "Your role", Icon: UsersRound },
+    { label: "Select price", Icon: BadgeDollarSign },
+    { label: "Add-ons", Icon: PackagePlus },
+    { label: "Your details", Icon: UserRound },
+    { label: "Payment", Icon: CreditCard },
   ];
 
   const scrollToStepper = () => {
@@ -624,7 +628,7 @@ const FeeForm = () => {
         className="registration-stepper"
         aria-label="Registration steps"
       >
-        {steps.map((label, index) => {
+        {steps.map(({ label, Icon: StepIcon }, index) => {
           const stepNumber = index + 1;
           const isComplete = stepNumber < currentStep;
 
@@ -642,6 +646,12 @@ const FeeForm = () => {
               disabled={stepNumber >= currentStep}
             >
               <span className="registration-stepper__number">{stepNumber}</span>
+              <span
+                className="registration-stepper__icon"
+                aria-hidden="true"
+              >
+                <StepIcon size={20} strokeWidth={1.9} />
+              </span>
               <span className="registration-stepper__label">{label}</span>
             </button>
           );

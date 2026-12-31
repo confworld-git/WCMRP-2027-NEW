@@ -232,6 +232,24 @@ body::-webkit-scrollbar-thumb {
   transition: all 0.2s ease;
 }
 
+@media (max-width: 600px) {
+  .floating_button > a {
+    font-size: 8px;
+    padding: 8px;
+  }
+  .tawk-min-container {
+    zoom: 0.8;
+  }
+  .whatsapp-button {
+    height: 40px;
+    width: 40px;
+  }
+  .whatsapp-button > svg {
+    height: 20px;
+    width: 20px;
+  }
+}
+
 .floating_button > a:hover {
   transform: translateY(-5px);
 }

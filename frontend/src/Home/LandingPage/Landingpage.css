@@ -13,8 +13,8 @@
   padding: 50px 50px;
   box-sizing: border-box;
   overflow: hidden;
-  background-image: url(../../assets/Images/landing.png);
-  /* background-image: url(../../assets/Images/landing.webp); */
+  /* background-image: url(../../assets/Images/landing.png); */
+  background-image: url(../../assets/Images/landing.webp);
   background-size: cover;
   background-position: top;
   z-index: 0;
