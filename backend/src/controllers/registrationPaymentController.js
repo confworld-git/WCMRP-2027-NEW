@@ -158,7 +158,10 @@ export const createRegistrationOrder = async (req, res) => {
   let pricing;
   try {
     registration = validateRegistrationDetails(req.body?.registration);
-    pricing = calculateRegistrationAmount(req.body?.selection);
+    pricing = calculateRegistrationAmount(
+      req.body?.selection,
+      registration.participantCategory,
+    );
     if (registration.presentationType !== pricing.selection.presentationType) {
       throw new Error("Presentation type must match the selected fee.");
     }

@@ -2,35 +2,58 @@ import crypto from "node:crypto";
 import Razorpay from "razorpay";
 
 const feeTables = {
-  Physical: {
-    "Academicians / Delegates / Research Scholars / PhD Candidates": {
-      "Early Bird (USD)": 450,
-      "Final (USD)": 500,
-      "On Spot (USD)": 600,
+  Presenter: {
+    Physical: {
+      "Academicians / Delegates / Research Scholars (Presentation Only)": {
+        earlyBird: 475,
+        standard: 500,
+        onSpot: 600,
+        "Presentation + Scopus Publication": 999,
+      },
+      "Student (Presentation Only)": {
+        earlyBird: 450,
+        standard: 475,
+        onSpot: 575,
+        "Presentation + Scopus Publication": 999,
+      },
     },
-    "UG / PG Students": {
-      "Early Bird (USD)": 425,
-      "Final (USD)": 475,
-      "On Spot (USD)": 575,
-    },
-    "Non-Presenter / Attendee / Listener": {
-      "Early Bird (USD)": 225,
-      "Final (USD)": 250,
-      "On Spot (USD)": 350,
+    Virtual: {
+      "Academicians / Delegates / Research Scholars (Presentation Only)": {
+        standard: 150,
+        "Presentation + Scopus Publication": 999,
+      },
+      "Student (Presentation Only)": {
+        standard: 125,
+        "Presentation + Scopus Publication": 999,
+      },
     },
   },
-  Virtual: {
-    "Academicians / Delegates / Research Scholars / PhD Candidates": {
-      "Early Bird (USD)": 125,
-      "Final (USD)": 150,
+  Listener: {
+    Physical: {
+      "Listener / Non-Presenter": {
+        earlyBird: 250,
+        standard: 250,
+        onSpot: 350,
+      },
     },
-    "UG / PG Students": {
-      "Early Bird (USD)": 125,
-      "Final (USD)": 150,
+    Virtual: {
+      "Listener / Non-Presenter": {
+        standard: 100,
+      },
     },
-    "Non-Presenter / Attendee / Listener": {
-      "Early Bird (USD)": 100,
-      "Final (USD)": 125,
+  },
+  "Plenary Speaker": {
+    Physical: {
+      "Plenary Speaker": {
+        earlyBird: 399,
+        standard: 399,
+        onSpot: 399,
+      },
+    },
+    Virtual: {
+      "Plenary Speaker": {
+        standard: 299,
+      },
     },
   },
 };
@@ -52,12 +75,7 @@ const addonPrices = {
 
 const enumValues = {
   title: ["Mr", "Ms", "Mrs", "Dr", "Prof"],
-  participantCategory: [
-    "Academicians",
-    "Delegates",
-    "Research scholars",
-    "Student",
-  ],
+  participantCategory: ["Presenter", "Listener", "Plenary Speaker"],
   presentationCategory: ["Oral", "Poster"],
   presentationType: ["Virtual", "Physical"],
 };
@@ -135,15 +153,19 @@ export const validateRegistrationDetails = (input) => {
   return registration;
 };
 
-export const calculateRegistrationAmount = (selection) => {
+export const calculateRegistrationAmount = (selection, participantCategory) => {
   if (!selection || typeof selection !== "object" || Array.isArray(selection)) {
     throw new Error("Please select a registration fee.");
   }
 
   const { presentationType, feeCategory, feePeriod } = selection;
-  const feeTable = Object.hasOwn(feeTables, presentationType)
-    ? feeTables[presentationType]
+  const roleFees = Object.hasOwn(feeTables, participantCategory)
+    ? feeTables[participantCategory]
     : null;
+  const feeTable =
+    roleFees && Object.hasOwn(roleFees, presentationType)
+      ? roleFees[presentationType]
+      : null;
   const categoryFees =
     feeTable && Object.hasOwn(feeTable, feeCategory)
       ? feeTable[feeCategory]

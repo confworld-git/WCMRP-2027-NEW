@@ -370,10 +370,7 @@ const FeeForm = () => {
     const selection = {
       presentationType: fee.presentationType,
       feeCategory: fee.category,
-      feePeriod:
-        fee.column === "standard"
-          ? "Final (USD)"
-          : (FEE_COLUMN_LABELS[fee.column] ?? fee.column),
+      feePeriod: fee.column,
       journalId: selectedJournalId,
       addonIds: selectedAddonIds,
       membership: discount,
@@ -389,21 +386,30 @@ const FeeForm = () => {
         },
       );
 
-      await loadRazorpayCheckout();
-      if (!window.Razorpay) {
-        throw new Error("Razorpay Checkout did not initialize.");
-      }
       if (
+        !order ||
+        typeof order !== "object" ||
         order.success !== true ||
         typeof order.keyId !== "string" ||
+        !order.keyId ||
         typeof order.orderId !== "string" ||
+        !order.orderId ||
         !Number.isSafeInteger(order.amount) ||
         order.amount <= 0 ||
         order.currency !== data.currency
       ) {
         throw new Error("The payment order response was invalid.");
       }
-      console.log(order);
+      if (order.amount !== totalCents) {
+        throw new Error(
+          "The checkout amount does not match the displayed total. Please refresh and try again.",
+        );
+      }
+
+      await loadRazorpayCheckout();
+      if (!window.Razorpay) {
+        throw new Error("Razorpay Checkout did not initialize.");
+      }
       let isVerifyingPayment = false;
       let hasPaymentFailed = false;
       let paymentStateUpdates = Promise.resolve();
