@@ -89,7 +89,7 @@ const Footer = () => {
           <a href="https://icetmrs.confworld.org/" target="_blank">
             <img src={icetmrs} alt="icetmrs" />
           </a>
-          <a href="" target="_blank">
+          <a href="https://cerada.in/" target="_blank">
             <img src={apceesh} alt="apceesh" />
           </a>
         </div>

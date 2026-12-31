@@ -234,7 +234,7 @@ body::-webkit-scrollbar-thumb {
 
 @media (max-width: 600px) {
   .floating_button > a {
-    font-size: 8px;
+    font-size: 10px;
     padding: 8px;
   }
   .tawk-min-container {
@@ -247,6 +247,25 @@ body::-webkit-scrollbar-thumb {
   .whatsapp-button > svg {
     height: 20px;
     width: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* targets the tawk.to frames */
+  iframe[title="chat widget"] {
+    margin-right: 12px !important;
+    margin-bottom: 70px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+    #tawk-message-preview{
+    display: none !important;
+  }
+  .tawk-fadeIn{
+    display: none !important;
+  }
+  .tawk-min-container{
+    bottom: 30px !important;
+    width: 30px !important;
   }
 }
 
