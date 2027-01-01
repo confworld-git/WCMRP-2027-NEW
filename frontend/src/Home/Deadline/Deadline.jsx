@@ -2,33 +2,6 @@ import "./Deadline.css";
 import deadlines from "./Deadline.json";
 
 const Deadline = () => {
-  // const deadlines = [
-  //   {
-  //     title: "Early Bird Registration",
-  //     day: "31",
-  //     suffix: "st",
-  //     month: "Dec 2026",
-  //   },
-  //   {
-  //     title: "Abstract Submission",
-  //     day: "31",
-  //     suffix: "st",
-  //     month: "Jan 2027",
-  //   },
-  //   {
-  //     title: "Full Paper Submission",
-  //     day: "28",
-  //     suffix: "th",
-  //     month: "Feb 2027",
-  //   },
-  //   {
-  //     title: "Final Registration",
-  //     day: "31",
-  //     suffix: "st",
-  //     month: "Mar 2027",
-  //   },
-  // ];
-
   return (
     <div
       className="deadlines"
@@ -46,10 +19,12 @@ const Deadline = () => {
         {deadlines.map((deadline, index) => (
           <div key={index}>
             <p>{deadline.title}</p>
-            <h1>
-              {deadline.day} <sub>{deadline.suffix}</sub>
-            </h1>
-            <span>{deadline.month}</span>
+            <div>
+              <h1>
+                {deadline.day} <sub>{deadline.suffix}</sub>
+              </h1>
+              <span>{deadline.month}</span>
+            </div>
           </div>
         ))}
       </section>

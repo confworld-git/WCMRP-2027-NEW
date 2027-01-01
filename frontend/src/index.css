@@ -280,8 +280,8 @@ body::-webkit-scrollbar-thumb {
 }
 
 .floating_button > :last-child {
-  background-color: var(--secondary);
-  color: var(--primary);
+  background-color: #B600A2;
+  color: white;
   font-weight: 700;
 }
 

@@ -221,11 +221,11 @@ sup {
 
 /* second chip is the outlined one so the two read as a pair */
 .venue > button:nth-child(2) {
-  color: var(--primary);
+  color: white;
   font-weight: 700;
-  background-color: var(--secondary);
-  border-color: var(--secondary);
-  box-shadow: inset 0 0 0 1.5px var(--secondary);
+  background-color: #B600A2;
+  border-color: #B600A2;
+  box-shadow: inset 0 0 0 1.5px #B600A2;
 }
 
 .venue > button:hover {

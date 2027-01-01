@@ -1368,13 +1368,13 @@
 }
 
 .celebration > div > a {
-  background-color: var(--secondary);
+  background-color: #B600A2;
   padding: 10px 20px;
   border-radius: 10px;
   text-decoration: none;
   font-size: 14px;
-  color: var(--primary);
-  font-weight: 900;
+  color: white;
+  font-weight: 800;
   letter-spacing: 1px;
   position: relative;
   z-index: 1;
