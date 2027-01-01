@@ -142,6 +142,7 @@ function FeeTable({
   attendanceMode,
   selectedFee,
   setFee,
+  selectedRole,
 }) {
   return (
     <section className="fee-section">
@@ -153,6 +154,7 @@ function FeeTable({
             {row.note && <p>{row.note}</p>}
             <div className="fee-rate-cards">
               {row.fees.map((amount, index) => {
+                console.log(amount, index, row.fees);
                 const column = columns[index];
                 const isSelected =
                   selectedFee?.presentationType === attendanceMode &&
@@ -190,14 +192,17 @@ function FeeTable({
                     )}
                     {column === "earlyBird" && (
                       <span className="fee-rate-card__note">
-                        Until 24 May 2027
+                        Until 31<sup>st</sup> January 2027
                       </span>
                     )}
-                    {column === "standard" && (
-                      <span className="fee-rate-card__note">
-                        After the early-bird deadline
-                      </span>
-                    )}
+                    {(selectedRole === "Presenter" ||
+                      selectedRole === "Listener") &&
+                      attendanceMode === "Physical" &&
+                      column === "standard" && (
+                        <span className="fee-rate-card__note">
+                          After the early-bird deadline
+                        </span>
+                      )}
                     {column === "onSpot" && (
                       <span className="fee-rate-card__note">At the venue</span>
                     )}
@@ -646,10 +651,7 @@ const FeeForm = () => {
               disabled={stepNumber >= currentStep}
             >
               <span className="registration-stepper__number">{stepNumber}</span>
-              <span
-                className="registration-stepper__icon"
-                aria-hidden="true"
-              >
+              <span className="registration-stepper__icon" aria-hidden="true">
                 <StepIcon size={20} strokeWidth={1.9} />
               </span>
               <span className="registration-stepper__label">{label}</span>
@@ -854,6 +856,7 @@ const FeeForm = () => {
                   attendanceMode={attendanceMode}
                   selectedFee={fee}
                   setFee={setFee}
+                  selectedRole={selectedRole}
                 />
               </section>
             ) : (

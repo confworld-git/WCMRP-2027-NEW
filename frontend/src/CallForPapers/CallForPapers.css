@@ -268,3 +268,27 @@
   background-color: rgb(255, 241, 241);
   border-left: 3px solid red;
 }
+
+.session_head {
+  text-align: center;
+  padding: 20px 60px 0px 60px;
+}
+
+.session_head > span {
+  background-color: var(--primary);
+  color: white;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.session_head > h1 {
+  margin: 8px 0px;
+  color: var(--primary);
+}
+
+.session_head > p {
+  font-size: 14px;
+  margin: 0px;
+  padding: 0px;
+}
