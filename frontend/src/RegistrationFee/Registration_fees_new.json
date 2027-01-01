@@ -15,7 +15,7 @@
           "onSpot": 600,
           "Presentation + Scopus Publication": 999
         },
-        "virtual": { "standard": 150, "Presentation + Scopus Publication": 999 }
+        "virtual": { "standard": 150, "Presentation + Scopus Publication": 899 }
       },
       {
         "id": "student",
@@ -27,7 +27,7 @@
           "onSpot": 575,
           "Presentation + Scopus Publication": 999
         },
-        "virtual": { "standard": 125, "Presentation + Scopus Publication": 999 }
+        "virtual": { "standard": 125, "Presentation + Scopus Publication": 899 }
       }
     ]
   },
