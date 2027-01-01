@@ -880,19 +880,6 @@ const FeeForm = () => {
                 </span>
               </>
             )}
-            {selectedRole === "Plenary Speaker" && (
-              <span className="warning">
-                *If the same author wishes to present multiple papers, an
-                additional fee of USD 150 will apply for each additional oral or
-                poster presentation.
-              </span>
-            )}
-            {selectedRole === "Listener" && (
-              <span className="warning">
-                Listener registration rates are applicable in USD for all
-                countries, with no GST. A 5.8% bank convenience charge applies.
-              </span>
-            )}
           </section>
 
           <section
